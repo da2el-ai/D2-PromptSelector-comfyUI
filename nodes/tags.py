@@ -469,6 +469,15 @@ class TagsUtil:
             stems.append(stem)
         return stems
 
+    @staticmethod
+    def _normalize_tag(tag: str) -> str:
+        """
+        プロンプト文字列を CSV の 1 セル向けに正規化する。
+        改行・連続する空白（タブ含む）を単一スペースにまとめ、前後の空白を除去する。
+        Autocomplete Plus は複数行フィールドを 1 タグとして認識できないため、改行を残さない。
+        """
+        return " ".join(str(tag).split())
+
     @classmethod
     def _build_csv_rows(cls, target: str, exclude: str) -> list:
         """
@@ -478,7 +487,8 @@ class TagsUtil:
         - leaf-meta dict（{prompt, image}）→ prompt を tag（image は無視）
         - それ以外の dict（グループノード/ワイルドカード）→ その項目のみ skip
         - カテゴリ値がリスト（旧形式）→ そのカテゴリを丸ごと skip
-        - alias は "{file}.{category}.{name}"。tag が空文字なら skip
+        - tag は _normalize_tag で改行を空白に変換。正規化後に空文字なら skip
+        - alias は "{file}.{category}.{name}"
         """
         rows = []
         for stem in cls._csv_target_files(target, exclude):
@@ -499,6 +509,7 @@ class TagsUtil:
                     else:
                         # グループノード（ワイルドカード）は skip
                         continue
+                    tag = cls._normalize_tag(tag)
                     if not tag:
                         continue
                     alias = f"{stem}.{category}.{name}"
