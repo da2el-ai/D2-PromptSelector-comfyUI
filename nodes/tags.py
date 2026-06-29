@@ -1,5 +1,7 @@
 import yaml
 import json
+import csv
+import io
 import shutil
 import uuid
 from datetime import datetime
@@ -21,6 +23,38 @@ def _backup_count_from(body: dict) -> int:
     except (TypeError, ValueError):
         n = DEFAULT_BACKUP_COUNT
     return max(0, min(100, n))
+
+
+def _csv_export_from(body: dict) -> dict:
+    """
+    リクエストボディから Autocomplete Plus 用 CSV エクスポート設定を取り出す。
+    フロントが付与するキー csv_export_enabled / csv_target_files / csv_exclude_files を
+    enabled / target / exclude に正規化して返す（autocomplete-plus-csv-export.md の対応表）。
+    """
+    raw_enabled = body.get("csv_export_enabled", False)
+    if isinstance(raw_enabled, str):
+        enabled = raw_enabled.strip().lower() in ("1", "true", "yes")
+    else:
+        enabled = bool(raw_enabled)
+    return {
+        "enabled": enabled,
+        "target": str(body.get("csv_target_files") or ""),
+        "exclude": str(body.get("csv_exclude_files") or ""),
+    }
+
+
+def _maybe_export_csv(body: dict):
+    """
+    書き込み系ハンドラの本処理成功後に呼ぶ。CSV 設定が有効なときのみ再生成する。
+    失敗してもメイン処理のレスポンスには影響させない（例外は握りつぶす）。
+    """
+    cfg = _csv_export_from(body)
+    if not cfg["enabled"]:
+        return
+    try:
+        TagsUtil.export_autocomplete_csv(cfg["target"], cfg["exclude"])
+    except Exception:
+        pass
 
 
 """
@@ -76,6 +110,8 @@ async def route_d2_ps_add_item(request):
             new_file=body.get("new_file"),
             image=body.get("image"),
         )
+        if "error" not in result:
+            _maybe_export_csv(body)
         return web.json_response(result)
     except Exception as e:
         return web.json_response({"error": str(e)}, status=500)
@@ -99,6 +135,8 @@ async def route_d2_ps_edit_item(request):
             new_category=body.get("new_category"),
             new_file_name=body.get("new_file_name"),
         )
+        if "error" not in result:
+            _maybe_export_csv(body)
         return web.json_response(result)
     except Exception as e:
         return web.json_response({"error": str(e)}, status=500)
@@ -119,6 +157,8 @@ async def route_d2_ps_edit_category(request):
             new_category=body["new_category"],
             new_file_name=body.get("new_file_name"),
         )
+        if "error" not in result:
+            _maybe_export_csv(body)
         return web.json_response(result)
     except Exception as e:
         return web.json_response({"error": str(e)}, status=500)
@@ -136,6 +176,8 @@ async def route_d2_ps_edit_file(request):
             file=body["file"],
             new_file_name=body["new_file_name"],
         )
+        if "error" not in result:
+            _maybe_export_csv(body)
         return web.json_response(result)
     except Exception as e:
         return web.json_response({"error": str(e)}, status=500)
@@ -198,6 +240,8 @@ async def route_d2_ps_delete_item(request):
             category=body.get("category"),
             name=body.get("name"),
         )
+        if "error" not in result:
+            _maybe_export_csv(body)
         return web.json_response(result)
     except Exception as e:
         return web.json_response({"error": str(e)}, status=500)
@@ -291,6 +335,26 @@ async def route_d2_ps_cleanup_temp_images(request):
         return web.json_response({"error": str(e)}, status=500)
 
 
+"""
+Autocomplete Plus 用 CSV のエクスポート / 削除
+- 設定の有効化・対象/除外ファイル変更時に enabled=true で叩くと CSV を全再生成
+- 設定の無効化時に enabled=false で叩くと生成済み CSV を削除
+- tags/ を変更しないためバックアップは作成しない（autocomplete-plus-csv-export.md）
+"""
+@PromptServer.instance.routes.post("/D2_prompt-selector/export_autocomplete")
+async def route_d2_ps_export_autocomplete(request):
+    try:
+        body = await request.json()
+        cfg = _csv_export_from(body)
+        if cfg["enabled"]:
+            result = TagsUtil.export_autocomplete_csv(cfg["target"], cfg["exclude"])
+        else:
+            result = TagsUtil.delete_autocomplete_csv()
+        return web.json_response({"success": True, **result})
+    except Exception as e:
+        return web.json_response({"error": str(e)}, status=500)
+
+
 class TagsUtil:
     BASE_DIR = Path(__file__).parent.parent
     TAGS_DIR = BASE_DIR / 'tags'
@@ -298,6 +362,9 @@ class TagsUtil:
     IMAGES_DIR = BASE_DIR / 'prompt_images'
     ALLOWED_IMAGE_EXTS = {'.png', '.jpg', '.jpeg', '.webp'}
     TEMP_IMAGE_PREFIX = 'temp_'
+    # Autocomplete Plus 連携（custom_nodes/ 直下の兄弟拡張に CSV を書き出す）
+    AUTOCOMPLETE_DIR_NAME = 'comfyui-autocomplete-plus'
+    AUTOCOMPLETE_CSV_NAME = 'danbooru_tags_d2ps.csv'
     tags = {}
 
     @classmethod
@@ -365,6 +432,132 @@ class TagsUtil:
             return
         for old in backups[:excess]:
             shutil.rmtree(old, ignore_errors=True)
+
+    # ------------------------------------------------------------------ #
+    # Autocomplete Plus 用 CSV エクスポート
+    #   仕様: .claude/specs/autocomplete-plus-csv-export.md
+    # ------------------------------------------------------------------ #
+
+    @staticmethod
+    def _parse_file_filter(value: str) -> set:
+        """
+        "クオリティ, キャラ" のようなカンマ区切り文字列を stem の集合に変換する。
+        各要素は前後の空白を strip し、空要素は無視する。
+        """
+        if not value:
+            return set()
+        return {part.strip() for part in value.split(",") if part.strip()}
+
+    @classmethod
+    def _csv_target_files(cls, target: str, exclude: str) -> list:
+        """
+        対象/除外フィルタを適用し、CSV 化するファイル stem を tags/ の並び順で返す。
+        - 走査は tags/ 直下 flat（glob("*.yml")、非再帰）。__config__ は常に除外
+        - target 空 = 全ファイル。exclude 空 = 何も除外しない
+        """
+        target_set = cls._parse_file_filter(target)
+        exclude_set = cls._parse_file_filter(exclude)
+        stems = []
+        for filepath in sorted(cls.TAGS_DIR.glob("*.yml")):
+            stem = filepath.stem
+            if stem == "__config__":
+                continue
+            if target_set and stem not in target_set:
+                continue
+            if stem in exclude_set:
+                continue
+            stems.append(stem)
+        return stems
+
+    @classmethod
+    def _build_csv_rows(cls, target: str, exclude: str) -> list:
+        """
+        対象ファイルをディスクから読み込み、CSV のデータ行 [tag, "5", "9999999", alias]
+        のリスト（ヘッダ除く）を返す。skip 判定は項目単位。
+        - 文字列値 → tag に採用
+        - leaf-meta dict（{prompt, image}）→ prompt を tag（image は無視）
+        - それ以外の dict（グループノード/ワイルドカード）→ その項目のみ skip
+        - カテゴリ値がリスト（旧形式）→ そのカテゴリを丸ごと skip
+        - alias は "{file}.{category}.{name}"。tag が空文字なら skip
+        """
+        rows = []
+        for stem in cls._csv_target_files(target, exclude):
+            data = cls._load_file(stem)
+            if not isinstance(data, dict):
+                continue
+            for category, items in data.items():
+                if category == "__config__":
+                    continue
+                if not isinstance(items, dict):
+                    # リスト（旧形式）やその他はカテゴリごと skip
+                    continue
+                for name, value in items.items():
+                    if isinstance(value, str):
+                        tag = value
+                    elif cls._is_leaf_meta(value):
+                        tag = value.get("prompt", "")
+                    else:
+                        # グループノード（ワイルドカード）は skip
+                        continue
+                    if not tag:
+                        continue
+                    alias = f"{stem}.{category}.{name}"
+                    rows.append([tag, "5", "9999999", alias])
+        return rows
+
+    @classmethod
+    def _find_autocomplete_data_dir(cls):
+        """
+        custom_nodes/ 直下（= BASE_DIR.parent）から Autocomplete Plus 拡張を探し、
+        その data/ フォルダが実在するときだけ Path を返す。無ければ None。
+        - フォルダ名は小文字化比較で大小文字差を吸収
+        - data/ は新規作成しない（未導入環境で勝手にフォルダを作らない）
+        """
+        parent = cls.BASE_DIR.parent
+        if not parent.is_dir():
+            return None
+        for child in parent.iterdir():
+            if child.is_dir() and child.name.lower() == cls.AUTOCOMPLETE_DIR_NAME:
+                data_dir = child / "data"
+                if data_dir.is_dir():
+                    return data_dir
+        return None
+
+    @classmethod
+    def _autocomplete_csv_path(cls):
+        """出力先 CSV の Path を返す。出力先フォルダが無ければ None"""
+        data_dir = cls._find_autocomplete_data_dir()
+        if data_dir is None:
+            return None
+        return data_dir / cls.AUTOCOMPLETE_CSV_NAME
+
+    @classmethod
+    def export_autocomplete_csv(cls, target: str = "", exclude: str = "") -> dict:
+        """
+        Autocomplete Plus 用 CSV を全再生成する。
+        - 出力先（data/）が無ければ {"exported": False}
+        - ある場合はヘッダ + データ行を書き出し {"exported": True, "path": str}
+        """
+        path = cls._autocomplete_csv_path()
+        if path is None:
+            return {"exported": False}
+
+        rows = cls._build_csv_rows(target, exclude)
+        buf = io.StringIO()
+        writer = csv.writer(buf, lineterminator="\n")
+        writer.writerow(["tag", "category", "count", "alias"])
+        writer.writerows(rows)
+        path.write_text(buf.getvalue(), encoding="utf-8")
+        return {"exported": True, "path": str(path)}
+
+    @classmethod
+    def delete_autocomplete_csv(cls) -> dict:
+        """生成済みの danbooru_tags_d2ps.csv を削除する（無ければ何もしない）"""
+        path = cls._autocomplete_csv_path()
+        if path is not None and path.is_file():
+            path.unlink()
+            return {"deleted": True}
+        return {"deleted": False}
 
     # ------------------------------------------------------------------ #
     # 画像（prompt_images/）
