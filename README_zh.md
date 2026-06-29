@@ -208,6 +208,13 @@ hair style:
 
 補全時顯示的名稱（別名）為 `檔案名稱.分類名稱.登錄名稱` 的格式，因此即使不同檔案或分類中有相同的登錄名稱也能區分。要讓 Autocomplete Plus 載入匯出的 CSV，需要**重新整理瀏覽器**。
 
+### 顯示優先順序與分類
+
+Autocomplete Plus 會優先顯示 Count（登錄數）較多的項目。
+變更設定中的 `Autocomplete Plus: CSV Count` 即可調整順序。
+
+變更設定中的 `Autocomplete Plus: CSV Category` 會改變顯示顏色。根據 Autocomplete Plus 的文件，這與 Danbooru 相同。
+
 ### 對象檔案 / 排除檔案
 
 可只匯出特定檔案（分頁），或排除部分檔案。
@@ -357,6 +364,8 @@ sort:
 | ShowButton Vertical Margin(px)   | 距畫面邊緣的 Y 方向邊距                  |
 | Backup Count                     | 備份保留數量（0〜100、0 則停用）         |
 | Autocomplete Plus: Export CSV    | 啟用 Autocomplete Plus 用 CSV 的匯出     |
+| Autocomplete Plus: CSV Count     | 數值越大優先順序越高（初始值：10000）   |
+| Autocomplete Plus: CSV Category  | 改變顯示顏色（初始值：5）               |
 | Autocomplete Plus: Target Files  | 匯出對象檔案（逗號分隔，留空為全部）     |
 | Autocomplete Plus: Exclude Files | 從匯出中排除的檔案（逗號分隔）           |
 
@@ -369,6 +378,9 @@ sort:
 ---
 
 ## 版本紀錄
+
+**v4.2.0**
+- 新增 Autocomplete Plus 用 CSV 的匯出設定
 
 **v4.1.0**
 - 新增 Autocomplete Plus 用 CSV 的自動匯出功能

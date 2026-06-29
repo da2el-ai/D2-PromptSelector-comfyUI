@@ -14,6 +14,24 @@ from server import PromptServer
 # フロントエンドが未指定の場合のフォールバック（update_spec.md §4.5 に従い 10 段階）
 DEFAULT_BACKUP_COUNT = 10
 
+# Autocomplete Plus 用 CSV の category / count 列のデフォルト値
+# フロントエンドが未指定の場合のフォールバック（autocomplete-plus-csv-export.md）
+DEFAULT_CSV_CATEGORY = 5
+DEFAULT_CSV_COUNT = 10000
+
+
+def _csv_int_field(body: dict, key: str, default: int) -> str:
+    """
+    リクエストボディから CSV の数値列（category / count）を取り出し、
+    整数化して文字列で返す。ComfyUI の number 設定は float で届くことがあるため
+    int(float(...)) で正規化する。不正値はデフォルトにフォールバックする。
+    """
+    raw = body.get(key, default)
+    try:
+        return str(int(float(raw)))
+    except (TypeError, ValueError):
+        return str(default)
+
 
 def _backup_count_from(body: dict) -> int:
     """リクエストボディから backup_count を取り出し、範囲を 0〜100 にクリップして返す"""
@@ -28,8 +46,10 @@ def _backup_count_from(body: dict) -> int:
 def _csv_export_from(body: dict) -> dict:
     """
     リクエストボディから Autocomplete Plus 用 CSV エクスポート設定を取り出す。
-    フロントが付与するキー csv_export_enabled / csv_target_files / csv_exclude_files を
-    enabled / target / exclude に正規化して返す（autocomplete-plus-csv-export.md の対応表）。
+    フロントが付与するキー csv_export_enabled / csv_target_files / csv_exclude_files /
+    csv_category / csv_count を enabled / target / exclude / category / count に
+    正規化して返す（autocomplete-plus-csv-export.md の対応表）。
+    category / count は CSV セル向けに整数化した文字列。
     """
     raw_enabled = body.get("csv_export_enabled", False)
     if isinstance(raw_enabled, str):
@@ -40,6 +60,8 @@ def _csv_export_from(body: dict) -> dict:
         "enabled": enabled,
         "target": str(body.get("csv_target_files") or ""),
         "exclude": str(body.get("csv_exclude_files") or ""),
+        "category": _csv_int_field(body, "csv_category", DEFAULT_CSV_CATEGORY),
+        "count": _csv_int_field(body, "csv_count", DEFAULT_CSV_COUNT),
     }
 
 
@@ -52,7 +74,7 @@ def _maybe_export_csv(body: dict):
     if not cfg["enabled"]:
         return
     try:
-        TagsUtil.export_autocomplete_csv(cfg["target"], cfg["exclude"])
+        TagsUtil.export_autocomplete_csv(cfg["target"], cfg["exclude"], cfg["category"], cfg["count"])
     except Exception:
         pass
 
@@ -347,7 +369,7 @@ async def route_d2_ps_export_autocomplete(request):
         body = await request.json()
         cfg = _csv_export_from(body)
         if cfg["enabled"]:
-            result = TagsUtil.export_autocomplete_csv(cfg["target"], cfg["exclude"])
+            result = TagsUtil.export_autocomplete_csv(cfg["target"], cfg["exclude"], cfg["category"], cfg["count"])
         else:
             result = TagsUtil.delete_autocomplete_csv()
         return web.json_response({"success": True, **result})
@@ -479,10 +501,13 @@ class TagsUtil:
         return " ".join(str(tag).split())
 
     @classmethod
-    def _build_csv_rows(cls, target: str, exclude: str) -> list:
+    def _build_csv_rows(cls, target: str, exclude: str,
+                        csv_category: str = str(DEFAULT_CSV_CATEGORY),
+                        csv_count: str = str(DEFAULT_CSV_COUNT)) -> list:
         """
-        対象ファイルをディスクから読み込み、CSV のデータ行 [tag, "5", "9999999", alias]
+        対象ファイルをディスクから読み込み、CSV のデータ行 [tag, category, count, alias]
         のリスト（ヘッダ除く）を返す。skip 判定は項目単位。
+        category / count は設定由来の文字列（既定 "5" / "10000"）。
         - 文字列値 → tag に採用
         - leaf-meta dict（{prompt, image}）→ prompt を tag（image は無視）
         - それ以外の dict（グループノード/ワイルドカード）→ その項目のみ skip
@@ -513,7 +538,7 @@ class TagsUtil:
                     if not tag:
                         continue
                     alias = f"{stem}.{category}.{name}"
-                    rows.append([tag, "5", "9999999", alias])
+                    rows.append([tag, csv_category, csv_count, alias])
         return rows
 
     @classmethod
@@ -543,17 +568,20 @@ class TagsUtil:
         return data_dir / cls.AUTOCOMPLETE_CSV_NAME
 
     @classmethod
-    def export_autocomplete_csv(cls, target: str = "", exclude: str = "") -> dict:
+    def export_autocomplete_csv(cls, target: str = "", exclude: str = "",
+                               csv_category: str = str(DEFAULT_CSV_CATEGORY),
+                               csv_count: str = str(DEFAULT_CSV_COUNT)) -> dict:
         """
         Autocomplete Plus 用 CSV を全再生成する。
         - 出力先（data/）が無ければ {"exported": False}
         - ある場合はヘッダ + データ行を書き出し {"exported": True, "path": str}
+        - csv_category / csv_count は CSV の category / count 列に入れる文字列
         """
         path = cls._autocomplete_csv_path()
         if path is None:
             return {"exported": False}
 
-        rows = cls._build_csv_rows(target, exclude)
+        rows = cls._build_csv_rows(target, exclude, csv_category, csv_count)
         buf = io.StringIO()
         writer = csv.writer(buf, lineterminator="\n")
         writer.writerow(["tag", "category", "count", "alias"])

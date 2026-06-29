@@ -602,6 +602,10 @@ __publicField(Constants, "D2_PS_SETTING_BACKUP_COUNT_DEFAULT", 10);
 // Autocomplete Plus 用 CSV エクスポート
 __publicField(Constants, "D2_PS_SETTING_CSV_ENABLED_ID", "D2.PromptSelector.CsvExport.Enabled");
 __publicField(Constants, "D2_PS_SETTING_CSV_ENABLED_DEFAULT", false);
+__publicField(Constants, "D2_PS_SETTING_CSV_CATEGORY_ID", "D2.PromptSelector.CsvExport.Category");
+__publicField(Constants, "D2_PS_SETTING_CSV_CATEGORY_DEFAULT", 5);
+__publicField(Constants, "D2_PS_SETTING_CSV_COUNT_ID", "D2.PromptSelector.CsvExport.Count");
+__publicField(Constants, "D2_PS_SETTING_CSV_COUNT_DEFAULT", 1e4);
 __publicField(Constants, "D2_PS_SETTING_CSV_TARGET_ID", "D2.PromptSelector.CsvExport.TargetFiles");
 __publicField(Constants, "D2_PS_SETTING_CSV_TARGET_DEFAULT", "");
 __publicField(Constants, "D2_PS_SETTING_CSV_EXCLUDE_ID", "D2.PromptSelector.CsvExport.ExcludeFiles");
@@ -610,6 +614,8 @@ const backupCount = writable(Constants.D2_PS_SETTING_BACKUP_COUNT_DEFAULT);
 const csvExportEnabled = writable(Constants.D2_PS_SETTING_CSV_ENABLED_DEFAULT);
 const csvTargetFiles = writable(Constants.D2_PS_SETTING_CSV_TARGET_DEFAULT);
 const csvExcludeFiles = writable(Constants.D2_PS_SETTING_CSV_EXCLUDE_DEFAULT);
+const csvCategory = writable(Constants.D2_PS_SETTING_CSV_CATEGORY_DEFAULT);
+const csvCount = writable(Constants.D2_PS_SETTING_CSV_COUNT_DEFAULT);
 const BASE = "/D2_prompt-selector";
 function imageUrl(name) {
   return Constants.IMAGE_BASE_URL + encodeURIComponent(name);
@@ -744,7 +750,9 @@ function csvExportFields() {
   return {
     csv_export_enabled: get_store_value(csvExportEnabled),
     csv_target_files: get_store_value(csvTargetFiles),
-    csv_exclude_files: get_store_value(csvExcludeFiles)
+    csv_exclude_files: get_store_value(csvExcludeFiles),
+    csv_category: get_store_value(csvCategory),
+    csv_count: get_store_value(csvCount)
   };
 }
 async function apiPostWithBackup(endpoint, body) {
@@ -9481,24 +9489,62 @@ function instance($$self, $$props, $$invalidate) {
   function setup() {
     void initLocale(app2);
     app2.ui.settings.addSetting({
-      id: Constants.D2_PS_SETTING_LOCATION_ID,
-      name: "ShowButton Location",
-      type: "combo",
-      options: [
-        { value: "left-top", text: "Left Top" },
-        {
-          value: "left-bottom",
-          text: "Left Bottom"
-        },
-        { value: "right-top", text: "Right Top" },
-        {
-          value: "right-bottom",
-          text: "Right Bottom"
-        }
-      ],
-      defaultValue: Constants.D2_PS_SETTING_LOCATION_DEFAULT,
+      id: Constants.D2_PS_SETTING_CSV_EXCLUDE_ID,
+      name: "Autocomplete Plus: Exclude Files (comma separated)",
+      type: "text",
+      defaultValue: Constants.D2_PS_SETTING_CSV_EXCLUDE_DEFAULT,
       onChange(value) {
-        $$invalidate(1, location = value);
+        csvExcludeFiles.set(value ?? "");
+        void syncCsvExport();
+      }
+    });
+    app2.ui.settings.addSetting({
+      id: Constants.D2_PS_SETTING_CSV_TARGET_ID,
+      name: "Autocomplete Plus: Target Files (comma separated, empty = all)",
+      type: "text",
+      defaultValue: Constants.D2_PS_SETTING_CSV_TARGET_DEFAULT,
+      onChange(value) {
+        csvTargetFiles.set(value ?? "");
+        void syncCsvExport();
+      }
+    });
+    app2.ui.settings.addSetting({
+      id: Constants.D2_PS_SETTING_CSV_CATEGORY_ID,
+      name: "Autocomplete Plus: CSV Category",
+      type: "number",
+      defaultValue: Constants.D2_PS_SETTING_CSV_CATEGORY_DEFAULT,
+      onChange(value) {
+        csvCategory.set(value);
+        void syncCsvExport();
+      }
+    });
+    app2.ui.settings.addSetting({
+      id: Constants.D2_PS_SETTING_CSV_COUNT_ID,
+      name: "Autocomplete Plus: CSV Count",
+      type: "number",
+      defaultValue: Constants.D2_PS_SETTING_CSV_COUNT_DEFAULT,
+      onChange(value) {
+        csvCount.set(value);
+        void syncCsvExport();
+      }
+    });
+    app2.ui.settings.addSetting({
+      id: Constants.D2_PS_SETTING_CSV_ENABLED_ID,
+      name: "Autocomplete Plus: Export CSV",
+      type: "boolean",
+      defaultValue: Constants.D2_PS_SETTING_CSV_ENABLED_DEFAULT,
+      onChange(value) {
+        csvExportEnabled.set(value);
+        void syncCsvExport();
+      }
+    });
+    app2.ui.settings.addSetting({
+      id: Constants.D2_PS_SETTING_BACKUP_COUNT_ID,
+      name: "Backup Count (0 = disabled, max 100)",
+      type: "number",
+      defaultValue: Constants.D2_PS_SETTING_BACKUP_COUNT_DEFAULT,
+      onChange(value) {
+        backupCount.set(value);
       }
     });
     app2.ui.settings.addSetting({
@@ -9520,42 +9566,24 @@ function instance($$self, $$props, $$invalidate) {
       }
     });
     app2.ui.settings.addSetting({
-      id: Constants.D2_PS_SETTING_BACKUP_COUNT_ID,
-      name: "Backup Count (0 = disabled, max 100)",
-      type: "number",
-      defaultValue: Constants.D2_PS_SETTING_BACKUP_COUNT_DEFAULT,
+      id: Constants.D2_PS_SETTING_LOCATION_ID,
+      name: "ShowButton Location",
+      type: "combo",
+      options: [
+        { value: "left-top", text: "Left Top" },
+        {
+          value: "left-bottom",
+          text: "Left Bottom"
+        },
+        { value: "right-top", text: "Right Top" },
+        {
+          value: "right-bottom",
+          text: "Right Bottom"
+        }
+      ],
+      defaultValue: Constants.D2_PS_SETTING_LOCATION_DEFAULT,
       onChange(value) {
-        backupCount.set(value);
-      }
-    });
-    app2.ui.settings.addSetting({
-      id: Constants.D2_PS_SETTING_CSV_ENABLED_ID,
-      name: "Autocomplete Plus: Export CSV",
-      type: "boolean",
-      defaultValue: Constants.D2_PS_SETTING_CSV_ENABLED_DEFAULT,
-      onChange(value) {
-        csvExportEnabled.set(value);
-        void syncCsvExport();
-      }
-    });
-    app2.ui.settings.addSetting({
-      id: Constants.D2_PS_SETTING_CSV_TARGET_ID,
-      name: "Autocomplete Plus: Target Files (comma separated, empty = all)",
-      type: "text",
-      defaultValue: Constants.D2_PS_SETTING_CSV_TARGET_DEFAULT,
-      onChange(value) {
-        csvTargetFiles.set(value ?? "");
-        void syncCsvExport();
-      }
-    });
-    app2.ui.settings.addSetting({
-      id: Constants.D2_PS_SETTING_CSV_EXCLUDE_ID,
-      name: "Autocomplete Plus: Exclude Files (comma separated)",
-      type: "text",
-      defaultValue: Constants.D2_PS_SETTING_CSV_EXCLUDE_DEFAULT,
-      onChange(value) {
-        csvExcludeFiles.set(value ?? "");
-        void syncCsvExport();
+        $$invalidate(1, location = value);
       }
     });
   }

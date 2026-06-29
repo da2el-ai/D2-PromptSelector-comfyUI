@@ -1,6 +1,13 @@
 <script lang="ts">
     import { Constants } from '../Constants';
-    import { backupCount, csvExportEnabled, csvTargetFiles, csvExcludeFiles } from '../stores/settings';
+    import {
+        backupCount,
+        csvExportEnabled,
+        csvTargetFiles,
+        csvExcludeFiles,
+        csvCategory,
+        csvCount,
+    } from '../stores/settings';
     import { syncCsvExport } from '../utils';
     import { initLocale } from '../i18n';
 
@@ -25,19 +32,70 @@
         // 読み込み完了前に描画されても問題にならない。
         void initLocale(app);
 
+        // Autocomplete Plus 用 CSV エクスポート（custom_nodes/ComfyUI-Autocomplete-Plus/data/ がある場合のみ動作）
+
         app.ui.settings.addSetting({
-            id: Constants.D2_PS_SETTING_LOCATION_ID,
-            name: 'ShowButton Location',
-            type: 'combo',
-            options: [
-                { value: 'left-top', text: 'Left Top' },
-                { value: 'left-bottom', text: 'Left Bottom' },
-                { value: 'right-top', text: 'Right Top' },
-                { value: 'right-bottom', text: 'Right Bottom' },
-            ],
-            defaultValue: Constants.D2_PS_SETTING_LOCATION_DEFAULT,
+            id: Constants.D2_PS_SETTING_CSV_EXCLUDE_ID,
+            name: 'Autocomplete Plus: Exclude Files (comma separated)',
+            type: 'text',
+            defaultValue: Constants.D2_PS_SETTING_CSV_EXCLUDE_DEFAULT,
             onChange(value: string) {
-                location = value;
+                csvExcludeFiles.set(value ?? '');
+                void syncCsvExport();
+            },
+        });
+
+        app.ui.settings.addSetting({
+            id: Constants.D2_PS_SETTING_CSV_TARGET_ID,
+            name: 'Autocomplete Plus: Target Files (comma separated, empty = all)',
+            type: 'text',
+            defaultValue: Constants.D2_PS_SETTING_CSV_TARGET_DEFAULT,
+            onChange(value: string) {
+                csvTargetFiles.set(value ?? '');
+                void syncCsvExport();
+            },
+        });
+
+        app.ui.settings.addSetting({
+            id: Constants.D2_PS_SETTING_CSV_CATEGORY_ID,
+            name: 'Autocomplete Plus: CSV Category',
+            type: 'number',
+            defaultValue: Constants.D2_PS_SETTING_CSV_CATEGORY_DEFAULT,
+            onChange(value: number) {
+                csvCategory.set(value);
+                void syncCsvExport();
+            },
+        });
+
+        app.ui.settings.addSetting({
+            id: Constants.D2_PS_SETTING_CSV_COUNT_ID,
+            name: 'Autocomplete Plus: CSV Count',
+            type: 'number',
+            defaultValue: Constants.D2_PS_SETTING_CSV_COUNT_DEFAULT,
+            onChange(value: number) {
+                csvCount.set(value);
+                void syncCsvExport();
+            },
+        });
+
+        app.ui.settings.addSetting({
+            id: Constants.D2_PS_SETTING_CSV_ENABLED_ID,
+            name: 'Autocomplete Plus: Export CSV',
+            type: 'boolean',
+            defaultValue: Constants.D2_PS_SETTING_CSV_ENABLED_DEFAULT,
+            onChange(value: boolean) {
+                csvExportEnabled.set(value);
+                void syncCsvExport();
+            },
+        });
+
+        app.ui.settings.addSetting({
+            id: Constants.D2_PS_SETTING_BACKUP_COUNT_ID,
+            name: 'Backup Count (0 = disabled, max 100)',
+            type: 'number',
+            defaultValue: Constants.D2_PS_SETTING_BACKUP_COUNT_DEFAULT,
+            onChange(value: number) {
+                backupCount.set(value);
             },
         });
 
@@ -62,46 +120,18 @@
         });
 
         app.ui.settings.addSetting({
-            id: Constants.D2_PS_SETTING_BACKUP_COUNT_ID,
-            name: 'Backup Count (0 = disabled, max 100)',
-            type: 'number',
-            defaultValue: Constants.D2_PS_SETTING_BACKUP_COUNT_DEFAULT,
-            onChange(value: number) {
-                backupCount.set(value);
-            },
-        });
-
-        // Autocomplete Plus 用 CSV エクスポート（custom_nodes/ComfyUI-Autocomplete-Plus/data/ がある場合のみ動作）
-        app.ui.settings.addSetting({
-            id: Constants.D2_PS_SETTING_CSV_ENABLED_ID,
-            name: 'Autocomplete Plus: Export CSV',
-            type: 'boolean',
-            defaultValue: Constants.D2_PS_SETTING_CSV_ENABLED_DEFAULT,
-            onChange(value: boolean) {
-                csvExportEnabled.set(value);
-                void syncCsvExport();
-            },
-        });
-
-        app.ui.settings.addSetting({
-            id: Constants.D2_PS_SETTING_CSV_TARGET_ID,
-            name: 'Autocomplete Plus: Target Files (comma separated, empty = all)',
-            type: 'text',
-            defaultValue: Constants.D2_PS_SETTING_CSV_TARGET_DEFAULT,
+            id: Constants.D2_PS_SETTING_LOCATION_ID,
+            name: 'ShowButton Location',
+            type: 'combo',
+            options: [
+                { value: 'left-top', text: 'Left Top' },
+                { value: 'left-bottom', text: 'Left Bottom' },
+                { value: 'right-top', text: 'Right Top' },
+                { value: 'right-bottom', text: 'Right Bottom' },
+            ],
+            defaultValue: Constants.D2_PS_SETTING_LOCATION_DEFAULT,
             onChange(value: string) {
-                csvTargetFiles.set(value ?? '');
-                void syncCsvExport();
-            },
-        });
-
-        app.ui.settings.addSetting({
-            id: Constants.D2_PS_SETTING_CSV_EXCLUDE_ID,
-            name: 'Autocomplete Plus: Exclude Files (comma separated)',
-            type: 'text',
-            defaultValue: Constants.D2_PS_SETTING_CSV_EXCLUDE_DEFAULT,
-            onChange(value: string) {
-                csvExcludeFiles.set(value ?? '');
-                void syncCsvExport();
+                location = value;
             },
         });
     }

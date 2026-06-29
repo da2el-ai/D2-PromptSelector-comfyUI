@@ -1,6 +1,6 @@
 import { get } from 'svelte/store';
 import type { AllTags, RawTagsResponse, RawTagValue, TagFile, TagCategory, TagItem } from './types';
-import { backupCount, csvExportEnabled, csvTargetFiles, csvExcludeFiles } from './stores/settings';
+import { backupCount, csvExportEnabled, csvTargetFiles, csvExcludeFiles, csvCategory, csvCount } from './stores/settings';
 import { Constants } from './Constants';
 
 const BASE = '/D2_prompt-selector';
@@ -196,6 +196,8 @@ function csvExportFields(): Record<string, unknown> {
     csv_export_enabled: get(csvExportEnabled),
     csv_target_files: get(csvTargetFiles),
     csv_exclude_files: get(csvExcludeFiles),
+    csv_category: get(csvCategory),
+    csv_count: get(csvCount),
   };
 }
 

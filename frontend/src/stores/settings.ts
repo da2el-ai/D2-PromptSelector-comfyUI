@@ -12,3 +12,6 @@ export const backupCount = writable<number>(Constants.D2_PS_SETTING_BACKUP_COUNT
 export const csvExportEnabled = writable<boolean>(Constants.D2_PS_SETTING_CSV_ENABLED_DEFAULT);
 export const csvTargetFiles = writable<string>(Constants.D2_PS_SETTING_CSV_TARGET_DEFAULT);
 export const csvExcludeFiles = writable<string>(Constants.D2_PS_SETTING_CSV_EXCLUDE_DEFAULT);
+// CSV の category / count 列に書き込む値（Autocomplete Plus の優先度調整用）。
+export const csvCategory = writable<number>(Constants.D2_PS_SETTING_CSV_CATEGORY_DEFAULT);
+export const csvCount = writable<number>(Constants.D2_PS_SETTING_CSV_COUNT_DEFAULT);

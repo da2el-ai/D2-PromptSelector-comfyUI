@@ -208,6 +208,13 @@ If you have [ComfyUI-Autocomplete-Plus](https://github.com/newtextdoc1111/ComfyU
 
 The name shown in completion (alias) has the form `file.category.name`, so the same registered name in different files or categories can be distinguished. A **browser reload** is required for Autocomplete Plus to load the exported CSV.
 
+### Display priority and category
+
+Autocomplete Plus shows entries with a higher Count (number of registrations) first.
+You can adjust the ranking by changing the `Autocomplete Plus: CSV Count` setting.
+
+Changing the `Autocomplete Plus: CSV Category` setting changes the display color. According to the Autocomplete Plus documentation, this matches Danbooru.
+
 ### Target / exclude files
 
 You can export only specific files (tabs) or exclude some of them.
@@ -357,6 +364,8 @@ The following can be configured from ComfyUI's Settings.
 | ShowButton Vertical Margin(px)   | Vertical (Y) margin from the screen edge          |
 | Backup Count                     | Number of backups kept (0–100, 0 to disable)      |
 | Autocomplete Plus: Export CSV    | Enable exporting the CSV for Autocomplete Plus     |
+| Autocomplete Plus: CSV Count     | Higher values rank higher (default: 10000)         |
+| Autocomplete Plus: CSV Category  | Changes the display color (default: 5)             |
 | Autocomplete Plus: Target Files  | Files to export (comma separated, empty = all)     |
 | Autocomplete Plus: Exclude Files | Files to exclude from export (comma separated)     |
 
@@ -369,6 +378,9 @@ For supported languages and how to add your own, see [docs/i18n_en.md](docs/i18n
 ---
 
 ## Version history
+
+**v4.2.0**
+- Added settings for exporting the CSV for Autocomplete Plus
 
 **v4.1.0**
 - Added automatic CSV export for Autocomplete Plus

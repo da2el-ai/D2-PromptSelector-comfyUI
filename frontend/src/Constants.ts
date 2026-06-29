@@ -22,6 +22,10 @@ export class Constants {
   // Autocomplete Plus 用 CSV エクスポート
   static D2_PS_SETTING_CSV_ENABLED_ID = 'D2.PromptSelector.CsvExport.Enabled';
   static D2_PS_SETTING_CSV_ENABLED_DEFAULT = false;
+  static D2_PS_SETTING_CSV_CATEGORY_ID = 'D2.PromptSelector.CsvExport.Category';
+  static D2_PS_SETTING_CSV_CATEGORY_DEFAULT = 5;
+  static D2_PS_SETTING_CSV_COUNT_ID = 'D2.PromptSelector.CsvExport.Count';
+  static D2_PS_SETTING_CSV_COUNT_DEFAULT = 10000;
   static D2_PS_SETTING_CSV_TARGET_ID = 'D2.PromptSelector.CsvExport.TargetFiles';
   static D2_PS_SETTING_CSV_TARGET_DEFAULT = '';
   static D2_PS_SETTING_CSV_EXCLUDE_ID = 'D2.PromptSelector.CsvExport.ExcludeFiles';

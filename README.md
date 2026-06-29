@@ -208,6 +208,13 @@ hair style:
 
 補完で表示される名前（エイリアス）は `ファイル名.カテゴリ名.登録名` の形式です。同じ登録名が別のファイル・カテゴリにあっても区別できます。書き出した CSV を Autocomplete Plus に読み込ませるには、**ブラウザの再読み込み**が必要です。
 
+### 表示の優先順位とカテゴリ
+
+Autocomplete PlusはCount（登録数）の多いものを優先して表示します。
+設定の `Autocomplete Plus: CSV Count` を変更することで順位を調整できます。
+
+設定の `Autocomplete Plus: CSV Category` を変更すると表示色が変わります。Autocomplete PlusのドキュメントによるとDanbooruと同じだそうです。
+
 ### 対象ファイル / 除外ファイル
 
 特定のファイル（タブ）だけを書き出したり、一部を除外したりできます。
@@ -357,6 +364,8 @@ ComfyUI の Settings から以下が設定できます。
 | ShowButton Vertical Margin(px)   | 画面端からの Y 方向マージン                        |
 | Backup Count                     | バックアップ保持件数（0〜100、0 で無効）           |
 | Autocomplete Plus: Export CSV    | Autocomplete Plus 用 CSV の書き出しを有効化        |
+| Autocomplete Plus: CSV Count     | 数値が大きいほど優先順が上がる（初期値：10000）    |
+| Autocomplete Plus: CSV Category  | 表示色が変わる（初期値：5）                        |
 | Autocomplete Plus: Target Files  | 書き出し対象ファイル（カンマ区切り、無記入で全件） |
 | Autocomplete Plus: Exclude Files | 書き出しから除外するファイル（カンマ区切り）       |
 
@@ -370,6 +379,9 @@ ComfyUI の Settings から以下が設定できます。
 ---
 
 ## バージョン履歴
+
+**v4.2.0**
+- Autocomplete Plus 用 CSV の書き出し設定を追加
 
 **v4.1.0**
 - Autocomplete Plus 用 CSV の自動書き出し機能を追加
