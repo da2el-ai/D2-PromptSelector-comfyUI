@@ -599,7 +599,17 @@ __publicField(Constants, "D2_PS_SETTING_Y_MARGIN_ID", "D2.PromptSelector.ShowBut
 __publicField(Constants, "D2_PS_SETTING_Y_MARGIN_DEFAULT", 10);
 __publicField(Constants, "D2_PS_SETTING_BACKUP_COUNT_ID", "D2.PromptSelector.BackupCount");
 __publicField(Constants, "D2_PS_SETTING_BACKUP_COUNT_DEFAULT", 10);
+// Autocomplete Plus 用 CSV エクスポート
+__publicField(Constants, "D2_PS_SETTING_CSV_ENABLED_ID", "D2.PromptSelector.CsvExport.Enabled");
+__publicField(Constants, "D2_PS_SETTING_CSV_ENABLED_DEFAULT", false);
+__publicField(Constants, "D2_PS_SETTING_CSV_TARGET_ID", "D2.PromptSelector.CsvExport.TargetFiles");
+__publicField(Constants, "D2_PS_SETTING_CSV_TARGET_DEFAULT", "");
+__publicField(Constants, "D2_PS_SETTING_CSV_EXCLUDE_ID", "D2.PromptSelector.CsvExport.ExcludeFiles");
+__publicField(Constants, "D2_PS_SETTING_CSV_EXCLUDE_DEFAULT", "");
 const backupCount = writable(Constants.D2_PS_SETTING_BACKUP_COUNT_DEFAULT);
+const csvExportEnabled = writable(Constants.D2_PS_SETTING_CSV_ENABLED_DEFAULT);
+const csvTargetFiles = writable(Constants.D2_PS_SETTING_CSV_TARGET_DEFAULT);
+const csvExcludeFiles = writable(Constants.D2_PS_SETTING_CSV_EXCLUDE_DEFAULT);
 const BASE = "/D2_prompt-selector";
 function imageUrl(name) {
   return Constants.IMAGE_BASE_URL + encodeURIComponent(name);
@@ -730,8 +740,18 @@ async function apiPost(endpoint, body) {
   });
   return res.json();
 }
+function csvExportFields() {
+  return {
+    csv_export_enabled: get_store_value(csvExportEnabled),
+    csv_target_files: get_store_value(csvTargetFiles),
+    csv_exclude_files: get_store_value(csvExcludeFiles)
+  };
+}
 async function apiPostWithBackup(endpoint, body) {
-  return apiPost(endpoint, { ...body, backup_count: get_store_value(backupCount) });
+  return apiPost(endpoint, { ...body, backup_count: get_store_value(backupCount), ...csvExportFields() });
+}
+async function syncCsvExport() {
+  await apiPost("/export_autocomplete", csvExportFields());
 }
 async function apiGet(endpoint) {
   const res = await fetch(BASE + endpoint);
@@ -9506,6 +9526,36 @@ function instance($$self, $$props, $$invalidate) {
       defaultValue: Constants.D2_PS_SETTING_BACKUP_COUNT_DEFAULT,
       onChange(value) {
         backupCount.set(value);
+      }
+    });
+    app2.ui.settings.addSetting({
+      id: Constants.D2_PS_SETTING_CSV_ENABLED_ID,
+      name: "Autocomplete Plus: Export CSV",
+      type: "boolean",
+      defaultValue: Constants.D2_PS_SETTING_CSV_ENABLED_DEFAULT,
+      onChange(value) {
+        csvExportEnabled.set(value);
+        void syncCsvExport();
+      }
+    });
+    app2.ui.settings.addSetting({
+      id: Constants.D2_PS_SETTING_CSV_TARGET_ID,
+      name: "Autocomplete Plus: Target Files (comma separated, empty = all)",
+      type: "text",
+      defaultValue: Constants.D2_PS_SETTING_CSV_TARGET_DEFAULT,
+      onChange(value) {
+        csvTargetFiles.set(value ?? "");
+        void syncCsvExport();
+      }
+    });
+    app2.ui.settings.addSetting({
+      id: Constants.D2_PS_SETTING_CSV_EXCLUDE_ID,
+      name: "Autocomplete Plus: Exclude Files (comma separated)",
+      type: "text",
+      defaultValue: Constants.D2_PS_SETTING_CSV_EXCLUDE_DEFAULT,
+      onChange(value) {
+        csvExcludeFiles.set(value ?? "");
+        void syncCsvExport();
       }
     });
   }

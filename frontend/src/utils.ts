@@ -1,6 +1,6 @@
 import { get } from 'svelte/store';
 import type { AllTags, RawTagsResponse, RawTagValue, TagFile, TagCategory, TagItem } from './types';
-import { backupCount } from './stores/settings';
+import { backupCount, csvExportEnabled, csvTargetFiles, csvExcludeFiles } from './stores/settings';
 import { Constants } from './Constants';
 
 const BASE = '/D2_prompt-selector';
@@ -190,17 +190,37 @@ export async function apiPost<T = unknown>(endpoint: string, body: unknown): Pro
   return res.json() as Promise<T>;
 }
 
+/** 書き込み系ボディに付与する CSV エクスポート設定（現在のストア値） */
+function csvExportFields(): Record<string, unknown> {
+  return {
+    csv_export_enabled: get(csvExportEnabled),
+    csv_target_files: get(csvTargetFiles),
+    csv_exclude_files: get(csvExcludeFiles),
+  };
+}
+
 /**
- * fetch ラッパー（POST JSON + backup_count 自動付与）
- * 書き込み系 API（add_item / edit_item / edit_category / delete_item）で使う。
- * ボディに settings.backupCount ストアの値を `backup_count` フィールドとして付与する。
+ * fetch ラッパー（POST JSON + backup_count / CSV エクスポート設定 自動付与）
+ * 書き込み系 API（add_item / edit_item / edit_category / edit_file / delete_item）で使う。
+ * ボディに settings.backupCount を `backup_count` として、CSV エクスポート設定を
+ * `csv_export_enabled` / `csv_target_files` / `csv_exclude_files` として付与する。
+ * バックエンドは書き込み成功後、有効時のみ Autocomplete Plus 用 CSV を再生成する。
  * reorder_* や migrate などバックアップ不要な API には使わない。
  */
 export async function apiPostWithBackup<T = unknown>(
   endpoint: string,
   body: Record<string, unknown>,
 ): Promise<T> {
-  return apiPost<T>(endpoint, { ...body, backup_count: get(backupCount) });
+  return apiPost<T>(endpoint, { ...body, backup_count: get(backupCount), ...csvExportFields() });
+}
+
+/**
+ * Autocomplete Plus 用 CSV の同期。
+ * 設定（有効化・対象/除外ファイル変更・無効化）の onChange から呼ぶ。
+ * enabled=true なら CSV を全再生成、false なら生成済み CSV を削除する。
+ */
+export async function syncCsvExport(): Promise<void> {
+  await apiPost('/export_autocomplete', csvExportFields());
 }
 
 /** fetch ラッパー（GET） */

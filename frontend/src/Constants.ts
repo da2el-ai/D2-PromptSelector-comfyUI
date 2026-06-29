@@ -19,4 +19,11 @@ export class Constants {
   static D2_PS_SETTING_Y_MARGIN_DEFAULT = 10;
   static D2_PS_SETTING_BACKUP_COUNT_ID = 'D2.PromptSelector.BackupCount';
   static D2_PS_SETTING_BACKUP_COUNT_DEFAULT = 10;
+  // Autocomplete Plus 用 CSV エクスポート
+  static D2_PS_SETTING_CSV_ENABLED_ID = 'D2.PromptSelector.CsvExport.Enabled';
+  static D2_PS_SETTING_CSV_ENABLED_DEFAULT = false;
+  static D2_PS_SETTING_CSV_TARGET_ID = 'D2.PromptSelector.CsvExport.TargetFiles';
+  static D2_PS_SETTING_CSV_TARGET_DEFAULT = '';
+  static D2_PS_SETTING_CSV_EXCLUDE_ID = 'D2.PromptSelector.CsvExport.ExcludeFiles';
+  static D2_PS_SETTING_CSV_EXCLUDE_DEFAULT = '';
 }
