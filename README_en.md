@@ -15,6 +15,7 @@ A utility for inserting registered prompts with a single button click.
 - **Sample image display:** Browse prompts while looking at images
 - **Editing:** Add, edit, delete, and reorder prompts and categories
 - **Search:** Real-time search across names and prompts
+- **Autocomplete Plus integration:** Automatically export registered prompts as a completion CSV
 - **Multilingual:** Japanese / English / Simplified Chinese / Traditional Chinese (users can add languages)
 - **Auto backup:** Keeps up to 10 versions by default
 
@@ -196,6 +197,29 @@ Immediately before any write operation (add / edit / delete / rename file), a sn
 
 ---
 
+## Autocomplete Plus integration (CSV export)
+
+If you have [ComfyUI-Autocomplete-Plus](https://github.com/newtextdoc1111/ComfyUI-Autocomplete-Plus/) installed, registered prompts can be automatically exported as a completion CSV dictionary. You can then call them from the autocomplete while typing, without opening the Prompt Selector panel.
+
+- It works when the **Autocomplete Plus: Export CSV** setting is enabled (disabled by default).
+- Each time you add, edit, or delete a prompt, `custom_nodes/ComfyUI-Autocomplete-Plus/data/danbooru_tags_d2ps.csv` is exported automatically.
+- Nothing happens if Autocomplete Plus is not installed (the `data/` folder above does not exist).
+- Disabling the setting deletes the exported CSV.
+
+The name shown in completion (alias) has the form `file.category.name`, so the same registered name in different files or categories can be distinguished. A **browser reload** is required for Autocomplete Plus to load the exported CSV.
+
+### Target / exclude files
+
+You can export only specific files (tabs) or exclude some of them.
+
+- **Autocomplete Plus: Target Files:** Export only the files listed here. If left empty, all files are targeted.
+- **Autocomplete Plus: Exclude Files:** Exclude the files listed here from export.
+- Separate multiple entries with a comma `,` (e.g. `人, 服, 構図`).
+
+See the "Settings" section below as well.
+
+---
+
 ## D2 Prompt Selector text-conversion node
 
 ![](docs/img/node.png)
@@ -332,6 +356,9 @@ The following can be configured from ComfyUI's Settings.
 | ShowButton Horizontal Margin(px) | Horizontal (X) margin from the screen edge        |
 | ShowButton Vertical Margin(px)   | Vertical (Y) margin from the screen edge          |
 | Backup Count                     | Number of backups kept (0–100, 0 to disable)      |
+| Autocomplete Plus: Export CSV    | Enable exporting the CSV for Autocomplete Plus     |
+| Autocomplete Plus: Target Files  | Files to export (comma separated, empty = all)     |
+| Autocomplete Plus: Exclude Files | Files to exclude from export (comma separated)     |
 
 ---
 
@@ -342,6 +369,9 @@ For supported languages and how to add your own, see [docs/i18n_en.md](docs/i18n
 ---
 
 ## Version history
+
+**v4.1.0**
+- Added automatic CSV export for Autocomplete Plus
 
 **v4.0.0**
 - Added the sample image display feature

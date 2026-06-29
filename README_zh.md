@@ -15,6 +15,7 @@
 - **範例圖片顯示：** 一邊看圖片一邊尋找提示詞
 - **編輯功能：** 新增、編輯、刪除、排序提示詞與分類
 - **搜尋功能：** 即時搜尋名稱與提示詞
+- **Autocomplete Plus 連動：** 將已登錄的提示詞自動匯出為補全用 CSV
 - **多語言對應：** 支援日文 / 英文 / 簡體中文 / 繁體中文（使用者也可自行新增語言）
 - **自動備份：** 預設保留最多 10 個版本
 
@@ -196,6 +197,29 @@ hair style:
 
 ---
 
+## Autocomplete Plus 連動（CSV 匯出）
+
+若已安裝 [ComfyUI-Autocomplete-Plus](https://github.com/newtextdoc1111/ComfyUI-Autocomplete-Plus/)，可將已登錄的提示詞自動匯出為補全用的 CSV 字典。如此一來，不必開啟提示詞選擇器面板，即可在輸入文字時透過補全叫出提示詞。
+
+- 啟用設定 **Autocomplete Plus: Export CSV** 後即可使用（預設為停用）。
+- 每次新增、編輯、刪除提示詞時，都會自動匯出 `custom_nodes/ComfyUI-Autocomplete-Plus/data/danbooru_tags_d2ps.csv`。
+- 若未安裝 Autocomplete Plus（上述 `data/` 資料夾不存在），則不會有任何動作。
+- 將設定改回停用時，會刪除已匯出的 CSV。
+
+補全時顯示的名稱（別名）為 `檔案名稱.分類名稱.登錄名稱` 的格式，因此即使不同檔案或分類中有相同的登錄名稱也能區分。要讓 Autocomplete Plus 載入匯出的 CSV，需要**重新整理瀏覽器**。
+
+### 對象檔案 / 排除檔案
+
+可只匯出特定檔案（分頁），或排除部分檔案。
+
+- **Autocomplete Plus: Target Files：** 只匯出此處列出的檔案。若留空則以全部檔案為對象。
+- **Autocomplete Plus: Exclude Files：** 將此處列出的檔案從匯出對象中排除。
+- 指定多個時以半形逗號 `,` 分隔（例如：`人, 服, 構図`）。
+
+設定相關內容請一併參閱後述的「設定」。
+
+---
+
 ## D2 Prompt Selector 文字轉換節點
 
 ![](docs/img/node.png)
@@ -332,6 +356,9 @@ sort:
 | ShowButton Horizontal Margin(px) | 距畫面邊緣的 X 方向邊距                  |
 | ShowButton Vertical Margin(px)   | 距畫面邊緣的 Y 方向邊距                  |
 | Backup Count                     | 備份保留數量（0〜100、0 則停用）         |
+| Autocomplete Plus: Export CSV    | 啟用 Autocomplete Plus 用 CSV 的匯出     |
+| Autocomplete Plus: Target Files  | 匯出對象檔案（逗號分隔，留空為全部）     |
+| Autocomplete Plus: Exclude Files | 從匯出中排除的檔案（逗號分隔）           |
 
 ---
 
@@ -342,6 +369,9 @@ sort:
 ---
 
 ## 版本紀錄
+
+**v4.1.0**
+- 新增 Autocomplete Plus 用 CSV 的自動匯出功能
 
 **v4.0.0**
 - 新增範例圖片顯示功能

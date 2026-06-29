@@ -15,6 +15,7 @@
 - **サンプル画像表示:** 画像を見ながらプロンプトを探せる
 - **編集機能：** プロンプトやカテゴリの追加・編集・削除・並べ替え
 - **検索機能：** 登録名・プロンプトをリアルタイムで検索
+- **Autocomplete Plus 連携：** 登録プロンプトを補完用 CSV として自動書き出し
 - **多言語対応：** 日本語 / 英語 / 簡体中文 / 繁体中文に対応（ユーザーによる言語追加も可能）
 - **自動バックアップ：** 初期状態で10バージョンまで保存
 
@@ -196,6 +197,29 @@ hair style:
 
 ---
 
+## Autocomplete Plus 連携（CSV 書き出し）
+
+[ComfyUI-Autocomplete-Plus](https://github.com/newtextdoc1111/ComfyUI-Autocomplete-Plus/) を導入していると、登録したプロンプトを補完用の CSV 辞書として自動で書き出せます。プロンプトセレクターのパネルを開かずに、テキスト入力中の補完から呼び出せるようになります。
+
+- 設定 **Autocomplete Plus: Export CSV** を有効にすると機能します（初期状態は無効）。
+- プロンプトの追加・編集・削除を行うたびに、`custom_nodes/ComfyUI-Autocomplete-Plus/data/danbooru_tags_d2ps.csv` を自動で書き出します。
+- Autocomplete Plus が未導入（上記 `data/` フォルダが無い）の場合は何もしません。
+- 設定を無効に戻すと、書き出した CSV を削除します。
+
+補完で表示される名前（エイリアス）は `ファイル名.カテゴリ名.登録名` の形式です。同じ登録名が別のファイル・カテゴリにあっても区別できます。書き出した CSV を Autocomplete Plus に読み込ませるには、**ブラウザの再読み込み**が必要です。
+
+### 対象ファイル / 除外ファイル
+
+特定のファイル（タブ）だけを書き出したり、一部を除外したりできます。
+
+- **Autocomplete Plus: Target Files：** ここに挙げたファイルのみを書き出します。無記入なら全ファイルが対象です。
+- **Autocomplete Plus: Exclude Files：** ここに挙げたファイルを書き出し対象から除外します。
+- 複数指定するときは半角カンマ `,` で区切ります（例：`人, 服, 構図`）。
+
+設定については後述する「設定」もご覧ください。
+
+---
+
 ## D2 Prompt Selector テキスト変換ノード
 
 ![](docs/img/node.png)
@@ -326,12 +350,15 @@ ComfyUI の Settings から以下が設定できます。
 
 ![](docs/img/settings_2.png)
 
-| 設定項目                         | 内容                                     |
-| -------------------------------- | ---------------------------------------- |
-| ShowButton Location              | 「PS」ボタンの画面端基準位置             |
-| ShowButton Horizontal Margin(px) | 画面端からの X 方向マージン              |
-| ShowButton Vertical Margin(px)   | 画面端からの Y 方向マージン              |
-| Backup Count                     | バックアップ保持件数（0〜100、0 で無効） |
+| 設定項目                         | 内容                                               |
+| -------------------------------- | -------------------------------------------------- |
+| ShowButton Location              | 「PS」ボタンの画面端基準位置                       |
+| ShowButton Horizontal Margin(px) | 画面端からの X 方向マージン                        |
+| ShowButton Vertical Margin(px)   | 画面端からの Y 方向マージン                        |
+| Backup Count                     | バックアップ保持件数（0〜100、0 で無効）           |
+| Autocomplete Plus: Export CSV    | Autocomplete Plus 用 CSV の書き出しを有効化        |
+| Autocomplete Plus: Target Files  | 書き出し対象ファイル（カンマ区切り、無記入で全件） |
+| Autocomplete Plus: Exclude Files | 書き出しから除外するファイル（カンマ区切り）       |
 
 
 ---
@@ -343,6 +370,9 @@ ComfyUI の Settings から以下が設定できます。
 ---
 
 ## バージョン履歴
+
+**v4.1.0**
+- Autocomplete Plus 用 CSV の自動書き出し機能を追加
 
 **v4.0.0**
 - サンプル画像表示機能を追加
