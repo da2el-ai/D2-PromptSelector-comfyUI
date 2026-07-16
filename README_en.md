@@ -188,9 +188,10 @@ hair style:
 
 ## Backup
 
-Immediately before any write operation (add / edit / delete / rename file), a snapshot of the entire `tags/` is automatically saved to a `tags_bak_YYYYMMDD_HHMMSS/` folder.
+Immediately before any write operation (add / edit / delete / rename file), a snapshot of the entire `tags/` is automatically saved to a `tags_backup/tags_YYYYMMDD_HHMMSS/` folder.
 
 - The number of kept snapshots can be changed with the **Backup Count** setting (default 10, max 100, 0 to disable)
+- `tags_bak_*` folders created in the extension root by older versions are automatically moved into `tags_backup/` at startup
 - Old backups beyond the limit are deleted automatically
 - Reordering (drag & drop) does not create a backup
 - Migration (old format → new format) is saved to the dedicated `tags_migration/` folder (not subject to rotation)

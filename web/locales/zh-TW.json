@@ -63,6 +63,6 @@
     "file.error.notFound": "找不到原檔案",
     "file.delete.tooltip": "刪除檔案",
     "file.delete.confirm.title": "刪除檔案",
-    "file.delete.confirm.message": "即將刪除檔案 <strong>「{fileId}」</strong>。<br />此檔案包含 <strong>{categoryCount}</strong> 個分類、<strong>{itemCount}</strong> 個標籤。<br />刪除後，前一狀態將備份至 <code>tags_bak_*</code> 資料夾。",
+    "file.delete.confirm.message": "即將刪除檔案 <strong>「{fileId}」</strong>。<br />此檔案包含 <strong>{categoryCount}</strong> 個分類、<strong>{itemCount}</strong> 個標籤。<br />刪除後，前一狀態將備份至 <code>tags_backup/tags_*</code> 資料夾。",
     "file.delete.confirm.typePrompt": "若要執行刪除，請輸入檔案名稱「<code>{fileId}</code>」。"
 }

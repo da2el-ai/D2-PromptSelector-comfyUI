@@ -63,6 +63,6 @@
     "file.error.notFound": "Original file not found",
     "file.delete.tooltip": "Delete file",
     "file.delete.confirm.title": "Delete file",
-    "file.delete.confirm.message": "You are about to delete file <strong>\"{fileId}\"</strong>.<br />This file contains <strong>{categoryCount}</strong> categories and <strong>{itemCount}</strong> tags.<br />After deletion, the previous state will be backed up to the <code>tags_bak_*</code> folder.",
+    "file.delete.confirm.message": "You are about to delete file <strong>\"{fileId}\"</strong>.<br />This file contains <strong>{categoryCount}</strong> categories and <strong>{itemCount}</strong> tags.<br />After deletion, the previous state will be backed up to the <code>tags_backup/tags_*</code> folder.",
     "file.delete.confirm.typePrompt": "To confirm deletion, type the file name \"<code>{fileId}</code>\"."
 }

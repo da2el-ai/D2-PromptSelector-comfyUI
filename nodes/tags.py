@@ -104,7 +104,7 @@ async def route_d2_ps_check_migration_needed(request):
 """
 マイグレーション実行
 tags/ を tags_migration/ にスナップショット保存してから新形式に変換する
-（通常書き込み用の tags_bak_* とは別フォルダ。永続・上書き）
+（通常書き込み用の tags_backup/tags_* とは別フォルダ。永続・上書き）
 """
 @PromptServer.instance.routes.post("/D2_prompt-selector/migrate")
 async def route_d2_ps_migrate(request):
@@ -403,19 +403,24 @@ class TagsUtil:
 
     # ------------------------------------------------------------------ #
     # バックアップ（書き込み系 API 実行前にスナップショット作成）
+    #   仕様: .claude/specs/backup-folder-restructure.md
     # ------------------------------------------------------------------ #
 
-    BACKUP_PREFIX = "tags_bak_"
+    # 全バックアップを tags_backup/ 配下に集約する（ルート直下の散乱防止）
+    BACKUP_DIR = BASE_DIR / "tags_backup"
+    BACKUP_PREFIX = "tags_"
+    # 旧方式（ルート直下）のプレフィックス。起動時移行で参照する
+    OLD_BACKUP_PREFIX = "tags_bak_"
 
     @classmethod
     def _new_backup_path(cls) -> Path:
         """タイムスタンプ名の新規バックアップパスを返す（秒単位衝突時は連番を付加）"""
         base = f"{cls.BACKUP_PREFIX}{datetime.now().strftime('%Y%m%d_%H%M%S')}"
-        path = cls.BASE_DIR / base
+        path = cls.BACKUP_DIR / base
         if not path.exists():
             return path
         for i in range(1, 100):
-            path = cls.BASE_DIR / f"{base}_{i}"
+            path = cls.BACKUP_DIR / f"{base}_{i}"
             if not path.exists():
                 return path
         raise RuntimeError("backup folder name collision (unexpected)")
@@ -423,7 +428,7 @@ class TagsUtil:
     @classmethod
     def create_backup(cls, backup_count: int):
         """
-        書き込み直前に tags/ を tags_bak_YYYYMMDD_HHMMSS/ にスナップショット。
+        書き込み直前に tags/ を tags_backup/tags_YYYYMMDD_HHMMSS/ にスナップショット。
         その後、backup_count 件を超えた古いバックアップを削除する。
         - backup_count <= 0 の場合は何もしない（機能無効）
         """
@@ -431,6 +436,7 @@ class TagsUtil:
             return
         if not cls.TAGS_DIR.exists():
             return
+        cls.BACKUP_DIR.mkdir(exist_ok=True)
         target = cls._new_backup_path()
         shutil.copytree(cls.TAGS_DIR, target)
         cls._rotate_backups(backup_count)
@@ -438,13 +444,15 @@ class TagsUtil:
     @classmethod
     def _rotate_backups(cls, backup_count: int):
         """
-        tags_bak_* を名前（= タイムスタンプ）昇順でソートし、古い方から
+        tags_backup/tags_* を名前（= タイムスタンプ）昇順でソートし、古い方から
         backup_count を超えた分を削除する。
-        tags_migration/ は対象外（プレフィックスが異なる）。
+        列挙は tags_backup/ 配下のみなので、ルートの tags/ や tags_migration/ には触れない。
         """
+        if not cls.BACKUP_DIR.exists():
+            return
         backups = sorted(
             (
-                p for p in cls.BASE_DIR.iterdir()
+                p for p in cls.BACKUP_DIR.iterdir()
                 if p.is_dir() and p.name.startswith(cls.BACKUP_PREFIX)
             ),
             key=lambda p: p.name,
@@ -454,6 +462,31 @@ class TagsUtil:
             return
         for old in backups[:excess]:
             shutil.rmtree(old, ignore_errors=True)
+
+    @classmethod
+    def migrate_backup_dir(cls):
+        """
+        旧方式のバックアップ（ルート直下の tags_bak_*）を tags_backup/tags_* へ移行する。
+        起動時に __init__.py から 1 回呼ばれる。
+        - 移行先に同名フォルダがあればスキップ（上書きしない）
+        - 失敗しても拡張のロードを妨げない（警告表示のみ。残りは次回起動時に再試行される）
+        """
+        try:
+            old_backups = [
+                p for p in cls.BASE_DIR.iterdir()
+                if p.is_dir() and p.name.startswith(cls.OLD_BACKUP_PREFIX)
+            ]
+            if not old_backups:
+                return
+            cls.BACKUP_DIR.mkdir(exist_ok=True)
+            for old in old_backups:
+                suffix = old.name[len(cls.OLD_BACKUP_PREFIX):]
+                dest = cls.BACKUP_DIR / f"{cls.BACKUP_PREFIX}{suffix}"
+                if dest.exists():
+                    continue
+                shutil.move(str(old), str(dest))
+        except Exception as e:
+            print(f"[D2 Prompt Selector] backup folder migration failed: {e}")
 
     # ------------------------------------------------------------------ #
     # Autocomplete Plus 用 CSV エクスポート
@@ -806,7 +839,7 @@ class TagsUtil:
     def do_migrate(cls):
         """
         tags/ を tags_migration/ にスナップショット保存し、全 .yml を新形式に変換して保存する。
-        （通常書き込み時の tags_bak_* ローテーションとは別。永続で 1 フォルダのみ）
+        （通常書き込み時の tags_backup/tags_* ローテーションとは別。永続で 1 フォルダのみ）
         """
         # マイグレーション直前のスナップショット（固定名・上書き）
         migration_dir = cls.BASE_DIR / "tags_migration"

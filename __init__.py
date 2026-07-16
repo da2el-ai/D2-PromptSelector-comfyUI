@@ -53,4 +53,7 @@ dist = current_dir / 'tags'
 
 copy_if_empty(src, dist)
 
+# 旧方式のバックアップ（ルート直下の tags_bak_*）を tags_backup/ 配下へ移行する
+tags.TagsUtil.migrate_backup_dir()
+
 

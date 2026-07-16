@@ -63,6 +63,6 @@
     "file.error.notFound": "元のファイルが見つかりません",
     "file.delete.tooltip": "ファイルを削除",
     "file.delete.confirm.title": "ファイルを削除",
-    "file.delete.confirm.message": "ファイル <strong>「{fileId}」</strong> を削除しようとしています。<br />このファイルには <strong>{categoryCount}</strong> カテゴリ、<strong>{itemCount}</strong> タグが含まれています。<br />削除後、直前の状態は <code>tags_bak_*</code> フォルダにバックアップされます。",
+    "file.delete.confirm.message": "ファイル <strong>「{fileId}」</strong> を削除しようとしています。<br />このファイルには <strong>{categoryCount}</strong> カテゴリ、<strong>{itemCount}</strong> タグが含まれています。<br />削除後、直前の状態は <code>tags_backup/tags_*</code> フォルダにバックアップされます。",
     "file.delete.confirm.typePrompt": "削除を実行するにはファイル名「<code>{fileId}</code>」を入力してください。"
 }
