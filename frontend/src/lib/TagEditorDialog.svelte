@@ -97,11 +97,23 @@
         !saving;
 
     // ---- 公開メソッド ----
-    export function openAdd() {
+    // presetFileId / presetCategoryId を渡すと、その値がストアに存在する場合は
+    // 選択済みにして開く。存在しない・未指定なら従来どおり先頭を選ぶ。
+    export function openAdd(presetFileId?: string, presetCategoryId?: string) {
         mode = 'add';
         const first = files[0];
-        fileId = first ? first.fileId : '';
-        categoryId = first && first.categories[0] ? first.categories[0].categoryId : '';
+        const presetFile = presetFileId ? files.find((f) => f.fileId === presetFileId) : undefined;
+        const targetFile = presetFile ?? first;
+        fileId = targetFile ? targetFile.fileId : '';
+        const presetCat =
+            presetCategoryId && targetFile
+                ? targetFile.categories.find((c) => c.categoryId === presetCategoryId)
+                : undefined;
+        categoryId = presetCat
+            ? presetCat.categoryId
+            : targetFile && targetFile.categories[0]
+              ? targetFile.categories[0].categoryId
+              : '';
         name = '';
         prompt = '';
         origFileId = '';

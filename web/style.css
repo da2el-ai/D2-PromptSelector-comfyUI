@@ -213,6 +213,13 @@
 .d2ps-btn.d2ps-btn--random {
   width: 100%;
 }
+.d2ps-btn.d2ps-btn--add {
+  border: 1px dashed var(--border-color, #888);
+  opacity: 0.85;
+}
+.d2ps-btn.d2ps-btn--add:hover {
+  opacity: 1;
+}
 .d2ps-btn.d2ps-btn--delete {
   display: flex;
   align-self: center;

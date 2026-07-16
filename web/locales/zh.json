@@ -44,6 +44,8 @@
     "tag.field.newFileName": "新文件名",
     "tag.field.newCategoryName": "新分类名",
     "tag.error.duplicate": "存在相同的项目",
+    "tag.addTo.category": "添加到此分类",
+    "tag.addTo.file": "添加到此标签页",
     "tag.delete.tooltip": "删除",
     "tag.delete.confirm.title": "删除标签",
     "tag.delete.confirm.message": "要删除「{name}」吗？",

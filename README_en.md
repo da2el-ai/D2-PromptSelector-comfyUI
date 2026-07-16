@@ -132,6 +132,8 @@ In edit mode, clicking the "+ Add" button opens the add dialog, where you enter:
 - Prompt (multi-line supported)
 - Image (optional): drop it onto the image area at the bottom of the dialog (png / jpeg / webp)
 
+In edit mode, a "+ Add" button also appears at the end of each category and each tab. Opening the dialog from there preselects that category / tab, so you can quickly add to the spot you are looking at.
+
 ### Editing / deleting a prompt
 
 In edit mode, clicking a prompt button opens the edit dialog. The `×` shown to the left of each prompt deletes it.<br>

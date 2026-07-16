@@ -44,6 +44,8 @@
     "tag.field.newFileName": "New file name",
     "tag.field.newCategoryName": "New category name",
     "tag.error.duplicate": "A tag with the same name already exists",
+    "tag.addTo.category": "Add to this category",
+    "tag.addTo.file": "Add to this tab",
     "tag.delete.tooltip": "Delete",
     "tag.delete.confirm.title": "Delete tag",
     "tag.delete.confirm.message": "Delete \"{name}\"?",

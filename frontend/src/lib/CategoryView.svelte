@@ -1,8 +1,10 @@
 <script lang="ts">
     import TagNodeItem from './TagNodeItem.svelte';
     import CategoryButton from './CategoryButton.svelte';
+    import AddTagButton from './AddTagButton.svelte';
     import type { TagFile, TagItem } from '../types';
     import { activeTabId, isEditMode } from '../stores/ui';
+    import { t } from '../i18n';
 
     export let file: TagFile;
     export let onClickTag: (prompt: string, closePanel: boolean) => void;
@@ -12,6 +14,8 @@
     export let onDeleteCategory: (categoryId: string) => void;
     // サンプルビュー更新（categoryId を補ってさらに上位へ渡す）
     export let onSample: (categoryId: string, item: TagItem, lock: boolean) => void;
+    // 追加ダイアログを開く（categoryId 未指定=タブのみ選択、指定=そのカテゴリを選択）
+    export let onAddItem: (categoryId?: string) => void;
 
     $: isActive = $activeTabId === file.fileId;
 
@@ -53,9 +57,17 @@
                         onSample={(it, lock) => onSample(category.categoryId, it, lock)}
                     />
                 {/each}
+                <!-- このカテゴリに追加するボタン（編集モード時のみ） -->
+                {#if $isEditMode}
+                    <AddTagButton onClick={() => onAddItem(category.categoryId)} title={$t('tag.addTo.category')} />
+                {/if}
             </div>
         </div>
     {/each}
+    <!-- このタブに追加するボタン（編集モード時のみ・カテゴリ未指定） -->
+    {#if $isEditMode}
+        <AddTagButton onClick={() => onAddItem(undefined)} title={$t('tag.addTo.file')} />
+    {/if}
 </div>
 
 <style>

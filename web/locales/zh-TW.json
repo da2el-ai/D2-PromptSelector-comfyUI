@@ -44,6 +44,8 @@
     "tag.field.newFileName": "新檔案名稱",
     "tag.field.newCategoryName": "新分類名稱",
     "tag.error.duplicate": "已存在相同的項目",
+    "tag.addTo.category": "新增至此分類",
+    "tag.addTo.file": "新增至此分頁",
     "tag.delete.tooltip": "刪除",
     "tag.delete.confirm.title": "刪除標籤",
     "tag.delete.confirm.message": "要刪除「{name}」嗎？",

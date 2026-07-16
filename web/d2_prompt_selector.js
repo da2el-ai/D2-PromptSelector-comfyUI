@@ -859,7 +859,7 @@ function get_each_context$7(ctx, list, i) {
   child_ctx[9] = list[i];
   return child_ctx;
 }
-function create_if_block$b(ctx) {
+function create_if_block$c(ctx) {
   let button;
   let t_1;
   let button_title_value;
@@ -925,7 +925,7 @@ function create_each_block$7(key_1, ctx) {
     /*$isEditMode*/
     ctx[3] && /*tabId*/
     ctx[9] !== /*SEARCH_TAB*/
-    ctx[5] && create_if_block$b(ctx)
+    ctx[5] && create_if_block$c(ctx)
   );
   function click_handler_1() {
     return (
@@ -976,7 +976,7 @@ function create_each_block$7(key_1, ctx) {
         if (if_block) {
           if_block.p(ctx, dirty);
         } else {
-          if_block = create_if_block$b(ctx);
+          if_block = create_if_block$c(ctx);
           if_block.c();
           if_block.m(span, t0);
         }
@@ -1004,7 +1004,7 @@ function create_each_block$7(key_1, ctx) {
     }
   };
 }
-function create_fragment$f(ctx) {
+function create_fragment$g(ctx) {
   let div;
   let each_blocks = [];
   let each_1_lookup = /* @__PURE__ */ new Map();
@@ -1059,7 +1059,7 @@ function create_fragment$f(ctx) {
     }
   };
 }
-function instance$f($$self, $$props, $$invalidate) {
+function instance$g($$self, $$props, $$invalidate) {
   let tabs;
   let $sortedTagFiles;
   let $activeTabId;
@@ -1104,10 +1104,10 @@ function instance$f($$self, $$props, $$invalidate) {
 class TabNavi extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$f, create_fragment$f, safe_not_equal, { onDeleteFile: 0 });
+    init(this, options, instance$g, create_fragment$g, safe_not_equal, { onDeleteFile: 0 });
   }
 }
-function create_if_block_1$8(ctx) {
+function create_if_block_1$9(ctx) {
   let button;
   let t_1;
   let button_title_value;
@@ -1150,7 +1150,7 @@ function create_if_block_1$8(ctx) {
     }
   };
 }
-function create_if_block$a(ctx) {
+function create_if_block$b(ctx) {
   let button;
   let t_1;
   let button_title_value;
@@ -1193,7 +1193,7 @@ function create_if_block$a(ctx) {
     }
   };
 }
-function create_fragment$e(ctx) {
+function create_fragment$f(ctx) {
   let span;
   let t0;
   let button;
@@ -1204,12 +1204,12 @@ function create_fragment$e(ctx) {
   let dispose;
   let if_block0 = (
     /*$isEditMode*/
-    ctx[5] && create_if_block_1$8(ctx)
+    ctx[5] && create_if_block_1$9(ctx)
   );
   let if_block1 = !/*$isEditMode*/
   ctx[5] && /*$isSampleVisible*/
   ctx[7] && /*onPin*/
-  ctx[3] && create_if_block$a(ctx);
+  ctx[3] && create_if_block$b(ctx);
   return {
     c() {
       span = element("span");
@@ -1267,7 +1267,7 @@ function create_fragment$e(ctx) {
         if (if_block0) {
           if_block0.p(ctx2, dirty);
         } else {
-          if_block0 = create_if_block_1$8(ctx2);
+          if_block0 = create_if_block_1$9(ctx2);
           if_block0.c();
           if_block0.m(span, t0);
         }
@@ -1293,7 +1293,7 @@ function create_fragment$e(ctx) {
         if (if_block1) {
           if_block1.p(ctx2, dirty);
         } else {
-          if_block1 = create_if_block$a(ctx2);
+          if_block1 = create_if_block$b(ctx2);
           if_block1.c();
           if_block1.m(span, null);
         }
@@ -1315,7 +1315,7 @@ function create_fragment$e(ctx) {
     }
   };
 }
-function instance$e($$self, $$props, $$invalidate) {
+function instance$f($$self, $$props, $$invalidate) {
   let $isEditMode;
   let $t;
   let $isSampleVisible;
@@ -1372,7 +1372,7 @@ function instance$e($$self, $$props, $$invalidate) {
 class TagButton extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$e, create_fragment$e, safe_not_equal, {
+    init(this, options, instance$f, create_fragment$f, safe_not_equal, {
       name: 0,
       prompt: 11,
       onClickTag: 12,
@@ -1383,7 +1383,7 @@ class TagButton extends SvelteComponent {
     });
   }
 }
-function create_if_block$9(ctx) {
+function create_if_block$a(ctx) {
   let button;
   let t_1;
   let button_title_value;
@@ -1427,7 +1427,7 @@ function create_if_block$9(ctx) {
     }
   };
 }
-function create_fragment$d(ctx) {
+function create_fragment$e(ctx) {
   let span;
   let t0;
   let button;
@@ -1438,7 +1438,7 @@ function create_fragment$d(ctx) {
   let if_block = (
     /*$isEditMode*/
     ctx[3] && /*onDelete*/
-    ctx[2] && create_if_block$9(ctx)
+    ctx[2] && create_if_block$a(ctx)
   );
   return {
     c() {
@@ -1488,7 +1488,7 @@ function create_fragment$d(ctx) {
         if (if_block) {
           if_block.p(ctx2, dirty);
         } else {
-          if_block = create_if_block$9(ctx2);
+          if_block = create_if_block$a(ctx2);
           if_block.c();
           if_block.m(span, t0);
         }
@@ -1520,7 +1520,7 @@ function create_fragment$d(ctx) {
     }
   };
 }
-function instance$d($$self, $$props, $$invalidate) {
+function instance$e($$self, $$props, $$invalidate) {
   let $isEditMode;
   let $t;
   component_subscribe($$self, isEditMode, ($$value) => $$invalidate(3, $isEditMode = $$value));
@@ -1563,7 +1563,7 @@ function instance$d($$self, $$props, $$invalidate) {
 class CategoryButton extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$d, create_fragment$d, safe_not_equal, {
+    init(this, options, instance$e, create_fragment$e, safe_not_equal, {
       label: 0,
       prompt: 1,
       onClickTag: 7,
@@ -1582,7 +1582,7 @@ function create_else_block$5(ctx) {
   let if_block;
   let if_block_anchor;
   let current;
-  const if_block_creators = [create_if_block_1$7, create_else_block_1$2];
+  const if_block_creators = [create_if_block_1$8, create_else_block_1$2];
   const if_blocks = [];
   function select_block_type_1(ctx2, dirty) {
     if (
@@ -1644,7 +1644,7 @@ function create_else_block$5(ctx) {
     }
   };
 }
-function create_if_block$8(ctx) {
+function create_if_block$9(ctx) {
   let div1;
   let categorybutton;
   let t2;
@@ -1841,7 +1841,7 @@ function create_else_block_1$2(ctx) {
     }
   };
 }
-function create_if_block_1$7(ctx) {
+function create_if_block_1$8(ctx) {
   let tagbutton;
   let current;
   tagbutton = new TagButton({
@@ -2025,12 +2025,12 @@ function create_each_block$6(key_1, ctx) {
     }
   };
 }
-function create_fragment$c(ctx) {
+function create_fragment$d(ctx) {
   let current_block_type_index;
   let if_block;
   let if_block_anchor;
   let current;
-  const if_block_creators = [create_if_block$8, create_else_block$5];
+  const if_block_creators = [create_if_block$9, create_else_block$5];
   const if_blocks = [];
   function select_block_type(ctx2, dirty) {
     if (
@@ -2090,7 +2090,7 @@ function create_fragment$c(ctx) {
     }
   };
 }
-function instance$c($$self, $$props, $$invalidate) {
+function instance$d($$self, $$props, $$invalidate) {
   let $isEditMode;
   component_subscribe($$self, isEditMode, ($$value) => $$invalidate(5, $isEditMode = $$value));
   let { item } = $$props;
@@ -2127,7 +2127,7 @@ function instance$c($$self, $$props, $$invalidate) {
 class TagNodeItem extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$c, create_fragment$c, safe_not_equal, {
+    init(this, options, instance$d, create_fragment$d, safe_not_equal, {
       item: 0,
       onClickTag: 1,
       onEditItem: 2,
@@ -2136,19 +2136,100 @@ class TagNodeItem extends SvelteComponent {
     });
   }
 }
+function create_fragment$c(ctx) {
+  let span;
+  let button;
+  let t_1_value = (
+    /*$t*/
+    ctx[2]("button.add") + ""
+  );
+  let t_1;
+  let mounted;
+  let dispose;
+  return {
+    c() {
+      span = element("span");
+      button = element("button");
+      t_1 = text(t_1_value);
+      attr(button, "class", Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLSSS_BUTTON_SECONDARY + " d2ps-btn d2ps-btn--add");
+      attr(
+        button,
+        "title",
+        /*title*/
+        ctx[1]
+      );
+      attr(span, "class", "d2ps-btn-wrapper");
+    },
+    m(target, anchor) {
+      insert(target, span, anchor);
+      append(span, button);
+      append(button, t_1);
+      if (!mounted) {
+        dispose = listen(button, "click", function() {
+          if (is_function(
+            /*onClick*/
+            ctx[0]
+          )) ctx[0].apply(this, arguments);
+        });
+        mounted = true;
+      }
+    },
+    p(new_ctx, [dirty]) {
+      ctx = new_ctx;
+      if (dirty & /*$t*/
+      4 && t_1_value !== (t_1_value = /*$t*/
+      ctx[2]("button.add") + "")) set_data(t_1, t_1_value);
+      if (dirty & /*title*/
+      2) {
+        attr(
+          button,
+          "title",
+          /*title*/
+          ctx[1]
+        );
+      }
+    },
+    i: noop,
+    o: noop,
+    d(detaching) {
+      if (detaching) {
+        detach(span);
+      }
+      mounted = false;
+      dispose();
+    }
+  };
+}
+function instance$c($$self, $$props, $$invalidate) {
+  let $t;
+  component_subscribe($$self, t, ($$value) => $$invalidate(2, $t = $$value));
+  let { onClick } = $$props;
+  let { title } = $$props;
+  $$self.$$set = ($$props2) => {
+    if ("onClick" in $$props2) $$invalidate(0, onClick = $$props2.onClick);
+    if ("title" in $$props2) $$invalidate(1, title = $$props2.title);
+  };
+  return [onClick, title, $t];
+}
+class AddTagButton extends SvelteComponent {
+  constructor(options) {
+    super();
+    init(this, options, instance$c, create_fragment$c, safe_not_equal, { onClick: 0, title: 1 });
+  }
+}
 function get_each_context$5(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[15] = list[i];
+  child_ctx[19] = list[i];
   const constants_0 = getRandomPrompt(
     /*category*/
-    child_ctx[15].items
+    child_ctx[19].items
   );
-  child_ctx[16] = constants_0;
+  child_ctx[20] = constants_0;
   return child_ctx;
 }
 function get_each_context_1$2(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[19] = list[i];
+  child_ctx[23] = list[i];
   return child_ctx;
 }
 function create_each_block_1$2(key_1, ctx) {
@@ -2158,9 +2239,9 @@ function create_each_block_1$2(key_1, ctx) {
   function func_2(...args) {
     return (
       /*func_2*/
-      ctx[12](
+      ctx[14](
         /*category*/
-        ctx[15],
+        ctx[19],
         ...args
       )
     );
@@ -2168,9 +2249,9 @@ function create_each_block_1$2(key_1, ctx) {
   function func_3(...args) {
     return (
       /*func_3*/
-      ctx[13](
+      ctx[15](
         /*category*/
-        ctx[15],
+        ctx[19],
         ...args
       )
     );
@@ -2178,9 +2259,9 @@ function create_each_block_1$2(key_1, ctx) {
   function func_4(...args) {
     return (
       /*func_4*/
-      ctx[14](
+      ctx[16](
         /*category*/
-        ctx[15],
+        ctx[19],
         ...args
       )
     );
@@ -2189,7 +2270,7 @@ function create_each_block_1$2(key_1, ctx) {
     props: {
       item: (
         /*item*/
-        ctx[19]
+        ctx[23]
       ),
       onClickTag: (
         /*onClickTag*/
@@ -2197,11 +2278,11 @@ function create_each_block_1$2(key_1, ctx) {
       ),
       onEditItem: (
         /*$isEditMode*/
-        ctx[8] ? func_2 : void 0
+        ctx[9] ? func_2 : void 0
       ),
       onDeleteItem: (
         /*$isEditMode*/
-        ctx[8] ? func_3 : void 0
+        ctx[9] ? func_3 : void 0
       ),
       onSample: func_4
     }
@@ -2224,16 +2305,16 @@ function create_each_block_1$2(key_1, ctx) {
       const tagnodeitem_changes = {};
       if (dirty & /*file*/
       1) tagnodeitem_changes.item = /*item*/
-      ctx[19];
+      ctx[23];
       if (dirty & /*onClickTag*/
       2) tagnodeitem_changes.onClickTag = /*onClickTag*/
       ctx[1];
       if (dirty & /*$isEditMode, onEditTag, file*/
-      261) tagnodeitem_changes.onEditItem = /*$isEditMode*/
-      ctx[8] ? func_2 : void 0;
+      517) tagnodeitem_changes.onEditItem = /*$isEditMode*/
+      ctx[9] ? func_2 : void 0;
       if (dirty & /*$isEditMode, onDeleteItem, file*/
-      273) tagnodeitem_changes.onDeleteItem = /*$isEditMode*/
-      ctx[8] ? func_3 : void 0;
+      529) tagnodeitem_changes.onDeleteItem = /*$isEditMode*/
+      ctx[9] ? func_3 : void 0;
       if (dirty & /*onSample, file*/
       65) tagnodeitem_changes.onSample = func_4;
       tagnodeitem.$set(tagnodeitem_changes);
@@ -2255,6 +2336,59 @@ function create_each_block_1$2(key_1, ctx) {
     }
   };
 }
+function create_if_block_1$7(ctx) {
+  let addtagbutton;
+  let current;
+  function func_5() {
+    return (
+      /*func_5*/
+      ctx[17](
+        /*category*/
+        ctx[19]
+      )
+    );
+  }
+  addtagbutton = new AddTagButton({
+    props: {
+      onClick: func_5,
+      title: (
+        /*$t*/
+        ctx[10]("tag.addTo.category")
+      )
+    }
+  });
+  return {
+    c() {
+      create_component(addtagbutton.$$.fragment);
+    },
+    m(target, anchor) {
+      mount_component(addtagbutton, target, anchor);
+      current = true;
+    },
+    p(new_ctx, dirty) {
+      ctx = new_ctx;
+      const addtagbutton_changes = {};
+      if (dirty & /*onAddItem, file*/
+      129) addtagbutton_changes.onClick = func_5;
+      if (dirty & /*$t*/
+      1024) addtagbutton_changes.title = /*$t*/
+      ctx[10]("tag.addTo.category");
+      addtagbutton.$set(addtagbutton_changes);
+    },
+    i(local) {
+      if (current) return;
+      transition_in(addtagbutton.$$.fragment, local);
+      current = true;
+    },
+    o(local) {
+      transition_out(addtagbutton.$$.fragment, local);
+      current = false;
+    },
+    d(detaching) {
+      destroy_component(addtagbutton, detaching);
+    }
+  };
+}
 function create_each_block$5(key_1, ctx) {
   let div2;
   let div0;
@@ -2264,22 +2398,23 @@ function create_each_block$5(key_1, ctx) {
   let each_blocks = [];
   let each_1_lookup = /* @__PURE__ */ new Map();
   let t1;
+  let t2;
   let current;
   function func() {
     return (
       /*func*/
-      ctx[10](
+      ctx[12](
         /*category*/
-        ctx[15]
+        ctx[19]
       )
     );
   }
   function func_1() {
     return (
       /*func_1*/
-      ctx[11](
+      ctx[13](
         /*category*/
-        ctx[15]
+        ctx[19]
       )
     );
   }
@@ -2287,11 +2422,11 @@ function create_each_block$5(key_1, ctx) {
     props: {
       label: (
         /*category*/
-        ctx[15].categoryId
+        ctx[19].categoryId
       ),
       prompt: (
         /*randomPrompt*/
-        ctx[16]
+        ctx[20]
       ),
       onClickTag: (
         /*onClickTag*/
@@ -2303,17 +2438,21 @@ function create_each_block$5(key_1, ctx) {
   });
   let each_value_1 = ensure_array_like(
     /*category*/
-    ctx[15].items
+    ctx[19].items
   );
   const get_key = (ctx2) => (
     /*item*/
-    ctx2[19].name
+    ctx2[23].name
   );
   for (let i = 0; i < each_value_1.length; i += 1) {
     let child_ctx = get_each_context_1$2(ctx, each_value_1, i);
     let key = get_key(child_ctx);
     each_1_lookup.set(key, each_blocks[i] = create_each_block_1$2(key, child_ctx));
   }
+  let if_block = (
+    /*$isEditMode*/
+    ctx[9] && create_if_block_1$7(ctx)
+  );
   return {
     key: key_1,
     first: null,
@@ -2327,6 +2466,8 @@ function create_each_block$5(key_1, ctx) {
         each_blocks[i].c();
       }
       t1 = space();
+      if (if_block) if_block.c();
+      t2 = space();
       attr(div0, "class", "d2ps-category-header svelte-19xe0ax");
       attr(div1, "class", "d2ps-tag-field");
       attr(div2, "class", "d2ps-tag-field d2ps-tag-field--with-random");
@@ -2343,7 +2484,9 @@ function create_each_block$5(key_1, ctx) {
           each_blocks[i].m(div1, null);
         }
       }
-      append(div2, t1);
+      append(div1, t1);
+      if (if_block) if_block.m(div1, null);
+      append(div2, t2);
       current = true;
     },
     p(new_ctx, dirty) {
@@ -2351,10 +2494,10 @@ function create_each_block$5(key_1, ctx) {
       const categorybutton_changes = {};
       if (dirty & /*file*/
       1) categorybutton_changes.label = /*category*/
-      ctx[15].categoryId;
+      ctx[19].categoryId;
       if (dirty & /*file*/
       1) categorybutton_changes.prompt = /*randomPrompt*/
-      ctx[16];
+      ctx[20];
       if (dirty & /*onClickTag*/
       2) categorybutton_changes.onClickTag = /*onClickTag*/
       ctx[1];
@@ -2364,13 +2507,36 @@ function create_each_block$5(key_1, ctx) {
       9) categorybutton_changes.onEditCategory = func_1;
       categorybutton.$set(categorybutton_changes);
       if (dirty & /*file, onClickTag, $isEditMode, onEditTag, undefined, onDeleteItem, onSample*/
-      343) {
+      599) {
         each_value_1 = ensure_array_like(
           /*category*/
-          ctx[15].items
+          ctx[19].items
         );
         group_outros();
-        each_blocks = update_keyed_each(each_blocks, dirty, get_key, 1, ctx, each_value_1, each_1_lookup, div1, outro_and_destroy_block, create_each_block_1$2, null, get_each_context_1$2);
+        each_blocks = update_keyed_each(each_blocks, dirty, get_key, 1, ctx, each_value_1, each_1_lookup, div1, outro_and_destroy_block, create_each_block_1$2, t1, get_each_context_1$2);
+        check_outros();
+      }
+      if (
+        /*$isEditMode*/
+        ctx[9]
+      ) {
+        if (if_block) {
+          if_block.p(ctx, dirty);
+          if (dirty & /*$isEditMode*/
+          512) {
+            transition_in(if_block, 1);
+          }
+        } else {
+          if_block = create_if_block_1$7(ctx);
+          if_block.c();
+          transition_in(if_block, 1);
+          if_block.m(div1, null);
+        }
+      } else if (if_block) {
+        group_outros();
+        transition_out(if_block, 1, 1, () => {
+          if_block = null;
+        });
         check_outros();
       }
     },
@@ -2380,6 +2546,7 @@ function create_each_block$5(key_1, ctx) {
       for (let i = 0; i < each_value_1.length; i += 1) {
         transition_in(each_blocks[i]);
       }
+      transition_in(if_block);
       current = true;
     },
     o(local) {
@@ -2387,6 +2554,7 @@ function create_each_block$5(key_1, ctx) {
       for (let i = 0; i < each_blocks.length; i += 1) {
         transition_out(each_blocks[i]);
       }
+      transition_out(if_block);
       current = false;
     },
     d(detaching) {
@@ -2397,6 +2565,54 @@ function create_each_block$5(key_1, ctx) {
       for (let i = 0; i < each_blocks.length; i += 1) {
         each_blocks[i].d();
       }
+      if (if_block) if_block.d();
+    }
+  };
+}
+function create_if_block$8(ctx) {
+  let addtagbutton;
+  let current;
+  addtagbutton = new AddTagButton({
+    props: {
+      onClick: (
+        /*func_6*/
+        ctx[18]
+      ),
+      title: (
+        /*$t*/
+        ctx[10]("tag.addTo.file")
+      )
+    }
+  });
+  return {
+    c() {
+      create_component(addtagbutton.$$.fragment);
+    },
+    m(target, anchor) {
+      mount_component(addtagbutton, target, anchor);
+      current = true;
+    },
+    p(ctx2, dirty) {
+      const addtagbutton_changes = {};
+      if (dirty & /*onAddItem*/
+      128) addtagbutton_changes.onClick = /*func_6*/
+      ctx2[18];
+      if (dirty & /*$t*/
+      1024) addtagbutton_changes.title = /*$t*/
+      ctx2[10]("tag.addTo.file");
+      addtagbutton.$set(addtagbutton_changes);
+    },
+    i(local) {
+      if (current) return;
+      transition_in(addtagbutton.$$.fragment, local);
+      current = true;
+    },
+    o(local) {
+      transition_out(addtagbutton.$$.fragment, local);
+      current = false;
+    },
+    d(detaching) {
+      destroy_component(addtagbutton, detaching);
     }
   };
 }
@@ -2404,6 +2620,7 @@ function create_fragment$b(ctx) {
   let div;
   let each_blocks = [];
   let each_1_lookup = /* @__PURE__ */ new Map();
+  let t_1;
   let current;
   let each_value = ensure_array_like(
     /*file*/
@@ -2411,25 +2628,31 @@ function create_fragment$b(ctx) {
   );
   const get_key = (ctx2) => (
     /*category*/
-    ctx2[15].categoryId
+    ctx2[19].categoryId
   );
   for (let i = 0; i < each_value.length; i += 1) {
     let child_ctx = get_each_context$5(ctx, each_value, i);
     let key = get_key(child_ctx);
     each_1_lookup.set(key, each_blocks[i] = create_each_block$5(key, child_ctx));
   }
+  let if_block = (
+    /*$isEditMode*/
+    ctx[9] && create_if_block$8(ctx)
+  );
   return {
     c() {
       div = element("div");
       for (let i = 0; i < each_blocks.length; i += 1) {
         each_blocks[i].c();
       }
+      t_1 = space();
+      if (if_block) if_block.c();
       attr(div, "class", "d2ps-tag-field d2ps-tag-field--top");
       set_style(
         div,
         "display",
         /*isActive*/
-        ctx[7] ? "flex" : "none"
+        ctx[8] ? "flex" : "none"
       );
     },
     m(target, anchor) {
@@ -2439,26 +2662,51 @@ function create_fragment$b(ctx) {
           each_blocks[i].m(div, null);
         }
       }
+      append(div, t_1);
+      if (if_block) if_block.m(div, null);
       current = true;
     },
     p(ctx2, [dirty]) {
-      if (dirty & /*file, onClickTag, $isEditMode, onEditTag, undefined, onDeleteItem, onSample, getRandomPrompt, onDeleteCategory, onEditCategory*/
-      383) {
+      if (dirty & /*onAddItem, file, $t, $isEditMode, onClickTag, onEditTag, undefined, onDeleteItem, onSample, getRandomPrompt, onDeleteCategory, onEditCategory*/
+      1791) {
         each_value = ensure_array_like(
           /*file*/
           ctx2[0].categories
         );
         group_outros();
-        each_blocks = update_keyed_each(each_blocks, dirty, get_key, 1, ctx2, each_value, each_1_lookup, div, outro_and_destroy_block, create_each_block$5, null, get_each_context$5);
+        each_blocks = update_keyed_each(each_blocks, dirty, get_key, 1, ctx2, each_value, each_1_lookup, div, outro_and_destroy_block, create_each_block$5, t_1, get_each_context$5);
+        check_outros();
+      }
+      if (
+        /*$isEditMode*/
+        ctx2[9]
+      ) {
+        if (if_block) {
+          if_block.p(ctx2, dirty);
+          if (dirty & /*$isEditMode*/
+          512) {
+            transition_in(if_block, 1);
+          }
+        } else {
+          if_block = create_if_block$8(ctx2);
+          if_block.c();
+          transition_in(if_block, 1);
+          if_block.m(div, null);
+        }
+      } else if (if_block) {
+        group_outros();
+        transition_out(if_block, 1, 1, () => {
+          if_block = null;
+        });
         check_outros();
       }
       if (dirty & /*isActive*/
-      128) {
+      256) {
         set_style(
           div,
           "display",
           /*isActive*/
-          ctx2[7] ? "flex" : "none"
+          ctx2[8] ? "flex" : "none"
         );
       }
     },
@@ -2467,12 +2715,14 @@ function create_fragment$b(ctx) {
       for (let i = 0; i < each_value.length; i += 1) {
         transition_in(each_blocks[i]);
       }
+      transition_in(if_block);
       current = true;
     },
     o(local) {
       for (let i = 0; i < each_blocks.length; i += 1) {
         transition_out(each_blocks[i]);
       }
+      transition_out(if_block);
       current = false;
     },
     d(detaching) {
@@ -2482,6 +2732,7 @@ function create_fragment$b(ctx) {
       for (let i = 0; i < each_blocks.length; i += 1) {
         each_blocks[i].d();
       }
+      if (if_block) if_block.d();
     }
   };
 }
@@ -2494,8 +2745,10 @@ function instance$b($$self, $$props, $$invalidate) {
   let isActive;
   let $activeTabId;
   let $isEditMode;
-  component_subscribe($$self, activeTabId, ($$value) => $$invalidate(9, $activeTabId = $$value));
-  component_subscribe($$self, isEditMode, ($$value) => $$invalidate(8, $isEditMode = $$value));
+  let $t;
+  component_subscribe($$self, activeTabId, ($$value) => $$invalidate(11, $activeTabId = $$value));
+  component_subscribe($$self, isEditMode, ($$value) => $$invalidate(9, $isEditMode = $$value));
+  component_subscribe($$self, t, ($$value) => $$invalidate(10, $t = $$value));
   let { file } = $$props;
   let { onClickTag } = $$props;
   let { onEditTag } = $$props;
@@ -2503,11 +2756,14 @@ function instance$b($$self, $$props, $$invalidate) {
   let { onDeleteItem } = $$props;
   let { onDeleteCategory } = $$props;
   let { onSample } = $$props;
+  let { onAddItem } = $$props;
   const func = (category) => onDeleteCategory(category.categoryId);
   const func_1 = (category) => onEditCategory(category.categoryId);
   const func_2 = (category, name, prompt) => onEditTag(category.categoryId, name, prompt);
   const func_3 = (category, name) => onDeleteItem(category.categoryId, name);
   const func_4 = (category, it, lock) => onSample(category.categoryId, it, lock);
+  const func_5 = (category) => onAddItem(category.categoryId);
+  const func_6 = () => onAddItem(void 0);
   $$self.$$set = ($$props2) => {
     if ("file" in $$props2) $$invalidate(0, file = $$props2.file);
     if ("onClickTag" in $$props2) $$invalidate(1, onClickTag = $$props2.onClickTag);
@@ -2516,11 +2772,12 @@ function instance$b($$self, $$props, $$invalidate) {
     if ("onDeleteItem" in $$props2) $$invalidate(4, onDeleteItem = $$props2.onDeleteItem);
     if ("onDeleteCategory" in $$props2) $$invalidate(5, onDeleteCategory = $$props2.onDeleteCategory);
     if ("onSample" in $$props2) $$invalidate(6, onSample = $$props2.onSample);
+    if ("onAddItem" in $$props2) $$invalidate(7, onAddItem = $$props2.onAddItem);
   };
   $$self.$$.update = () => {
     if ($$self.$$.dirty & /*$activeTabId, file*/
-    513) {
-      $$invalidate(7, isActive = $activeTabId === file.fileId);
+    2049) {
+      $$invalidate(8, isActive = $activeTabId === file.fileId);
     }
   };
   return [
@@ -2531,14 +2788,18 @@ function instance$b($$self, $$props, $$invalidate) {
     onDeleteItem,
     onDeleteCategory,
     onSample,
+    onAddItem,
     isActive,
     $isEditMode,
+    $t,
     $activeTabId,
     func,
     func_1,
     func_2,
     func_3,
-    func_4
+    func_4,
+    func_5,
+    func_6
   ];
 }
 class CategoryView extends SvelteComponent {
@@ -2551,7 +2812,8 @@ class CategoryView extends SvelteComponent {
       onEditCategory: 3,
       onDeleteItem: 4,
       onDeleteCategory: 5,
-      onSample: 6
+      onSample: 6,
+      onAddItem: 7
     });
   }
 }
@@ -5124,11 +5386,14 @@ function instance$7($$self, $$props, $$invalidate) {
   let imageError = "";
   let imageUploading = false;
   let imageDragOver = false;
-  function openAdd() {
+  function openAdd(presetFileId, presetCategoryId) {
     $$invalidate(0, mode = "add");
     const first = files[0];
-    $$invalidate(1, fileId = first ? first.fileId : "");
-    $$invalidate(2, categoryId = first && first.categories[0] ? first.categories[0].categoryId : "");
+    const presetFile = presetFileId ? files.find((f) => f.fileId === presetFileId) : void 0;
+    const targetFile = presetFile ?? first;
+    $$invalidate(1, fileId = targetFile ? targetFile.fileId : "");
+    const presetCat = presetCategoryId && targetFile ? targetFile.categories.find((c) => c.categoryId === presetCategoryId) : void 0;
+    $$invalidate(2, categoryId = presetCat ? presetCat.categoryId : targetFile && targetFile.categories[0] ? targetFile.categories[0].categoryId : "");
     $$invalidate(3, name = "");
     $$invalidate(4, prompt = "");
     $$invalidate(30, origFileId = "");
@@ -8425,7 +8690,7 @@ class FileEditorDialog extends SvelteComponent {
 }
 function get_each_context(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[42] = list[i];
+  child_ctx[43] = list[i];
   return child_ctx;
 }
 function create_if_block(ctx) {
@@ -8481,7 +8746,7 @@ function create_if_block(ctx) {
   );
   const get_key = (ctx2) => (
     /*file*/
-    ctx2[42].fileId
+    ctx2[43].fileId
   );
   for (let i = 0; i < each_value.length; i += 1) {
     let child_ctx = get_each_context(ctx, each_value, i);
@@ -8503,8 +8768,8 @@ function create_if_block(ctx) {
         ctx[25]
       ),
       onSample: (
-        /*func_5*/
-        ctx[34]
+        /*func_6*/
+        ctx[35]
       )
     }
   });
@@ -8645,8 +8910,8 @@ function create_if_block(ctx) {
       if ((!current || dirty[0] & /*$t*/
       512) && t4_value !== (t4_value = /*$t*/
       ctx2[9]("button.sample") + "")) set_data(t4, t4_value);
-      if (dirty[0] & /*$sortedTagFiles, handleClickTag, handleEditTag, handleEditCategory, handleDeleteItem, handleDeleteCategory, handleSample*/
-      107005952) {
+      if (dirty[0] & /*$sortedTagFiles, handleClickTag, handleEditTag, handleEditCategory, handleDeleteItem, handleDeleteCategory, handleSample, editorDialog*/
+      107005954) {
         each_value = ensure_array_like(
           /*$sortedTagFiles*/
           ctx2[11]
@@ -8859,7 +9124,7 @@ function create_each_block(key_1, ctx) {
       /*func*/
       ctx[29](
         /*file*/
-        ctx[42],
+        ctx[43],
         ...args
       )
     );
@@ -8869,7 +9134,7 @@ function create_each_block(key_1, ctx) {
       /*func_1*/
       ctx[30](
         /*file*/
-        ctx[42],
+        ctx[43],
         ...args
       )
     );
@@ -8879,7 +9144,7 @@ function create_each_block(key_1, ctx) {
       /*func_2*/
       ctx[31](
         /*file*/
-        ctx[42],
+        ctx[43],
         ...args
       )
     );
@@ -8889,7 +9154,7 @@ function create_each_block(key_1, ctx) {
       /*func_3*/
       ctx[32](
         /*file*/
-        ctx[42],
+        ctx[43],
         ...args
       )
     );
@@ -8899,7 +9164,17 @@ function create_each_block(key_1, ctx) {
       /*func_4*/
       ctx[33](
         /*file*/
-        ctx[42],
+        ctx[43],
+        ...args
+      )
+    );
+  }
+  function func_5(...args) {
+    return (
+      /*func_5*/
+      ctx[34](
+        /*file*/
+        ctx[43],
         ...args
       )
     );
@@ -8908,7 +9183,7 @@ function create_each_block(key_1, ctx) {
     props: {
       file: (
         /*file*/
-        ctx[42]
+        ctx[43]
       ),
       onClickTag: (
         /*handleClickTag*/
@@ -8918,7 +9193,8 @@ function create_each_block(key_1, ctx) {
       onEditCategory: func_1,
       onDeleteItem: func_2,
       onDeleteCategory: func_3,
-      onSample: func_4
+      onSample: func_4,
+      onAddItem: func_5
     }
   });
   return {
@@ -8939,7 +9215,7 @@ function create_each_block(key_1, ctx) {
       const categoryview_changes = {};
       if (dirty[0] & /*$sortedTagFiles*/
       2048) categoryview_changes.file = /*file*/
-      ctx[42];
+      ctx[43];
       if (dirty[0] & /*$sortedTagFiles*/
       2048) categoryview_changes.onEditTag = func;
       if (dirty[0] & /*$sortedTagFiles*/
@@ -8950,6 +9226,8 @@ function create_each_block(key_1, ctx) {
       2048) categoryview_changes.onDeleteCategory = func_3;
       if (dirty[0] & /*$sortedTagFiles*/
       2048) categoryview_changes.onSample = func_4;
+      if (dirty[0] & /*editorDialog, $sortedTagFiles*/
+      2050) categoryview_changes.onAddItem = func_5;
       categoryview.$set(categoryview_changes);
     },
     i(local) {
@@ -8991,7 +9269,7 @@ function create_fragment$1(ctx) {
   );
   let migrationdialog_props = {};
   migrationdialog = new MigrationDialog({ props: migrationdialog_props });
-  ctx[35](migrationdialog);
+  ctx[36](migrationdialog);
   migrationdialog.$on(
     "confirm",
     /*handleMigrationConfirm*/
@@ -9000,11 +9278,11 @@ function create_fragment$1(ctx) {
   migrationdialog.$on("cancel", cancel_handler);
   let tageditordialog_props = {};
   tageditordialog = new TagEditorDialog({ props: tageditordialog_props });
-  ctx[36](tageditordialog);
+  ctx[37](tageditordialog);
   tageditordialog.$on("done", done_handler);
   let categoryeditordialog_props = {};
   categoryeditordialog = new CategoryEditorDialog({ props: categoryeditordialog_props });
-  ctx[37](categoryeditordialog);
+  ctx[38](categoryeditordialog);
   categoryeditordialog.$on("done", done_handler_1);
   let sortdialog_props = {
     onEditCategory: (
@@ -9033,16 +9311,16 @@ function create_fragment$1(ctx) {
     )
   };
   sortdialog = new SortDialog({ props: sortdialog_props });
-  ctx[38](sortdialog);
+  ctx[39](sortdialog);
   let confirmdialog_props = {};
   confirmdialog = new ConfirmDialog({ props: confirmdialog_props });
-  ctx[39](confirmdialog);
+  ctx[40](confirmdialog);
   let filedeleteconfirmdialog_props = {};
   filedeleteconfirmdialog = new FileDeleteConfirmDialog({ props: filedeleteconfirmdialog_props });
-  ctx[40](filedeleteconfirmdialog);
+  ctx[41](filedeleteconfirmdialog);
   let fileeditordialog_props = {};
   fileeditordialog = new FileEditorDialog({ props: fileeditordialog_props });
-  ctx[41](fileeditordialog);
+  ctx[42](fileeditordialog);
   fileeditordialog.$on(
     "done",
     /*handleFileRenamed*/
@@ -9157,19 +9435,19 @@ function create_fragment$1(ctx) {
         detach(t6);
       }
       if (if_block) if_block.d(detaching);
-      ctx[35](null);
-      destroy_component(migrationdialog, detaching);
       ctx[36](null);
-      destroy_component(tageditordialog, detaching);
+      destroy_component(migrationdialog, detaching);
       ctx[37](null);
-      destroy_component(categoryeditordialog, detaching);
+      destroy_component(tageditordialog, detaching);
       ctx[38](null);
-      destroy_component(sortdialog, detaching);
+      destroy_component(categoryeditordialog, detaching);
       ctx[39](null);
-      destroy_component(confirmdialog, detaching);
+      destroy_component(sortdialog, detaching);
       ctx[40](null);
-      destroy_component(filedeleteconfirmdialog, detaching);
+      destroy_component(confirmdialog, detaching);
       ctx[41](null);
+      destroy_component(filedeleteconfirmdialog, detaching);
+      ctx[42](null);
       destroy_component(fileeditordialog, detaching);
     }
   };
@@ -9317,7 +9595,8 @@ function instance$1($$self, $$props, $$invalidate) {
   const func_2 = (file, catId, name) => handleDeleteItem(file.fileId, catId, name);
   const func_3 = (file, catId) => handleDeleteCategory(file.fileId, catId);
   const func_4 = (file, catId, item, lock) => handleSample(file.fileId, catId, item, lock);
-  const func_5 = (hit, lock) => handleSample(hit.fileId, hit.categoryId, hit, lock);
+  const func_5 = (file, catId) => editorDialog.openAdd(file.fileId, catId);
+  const func_6 = (hit, lock) => handleSample(hit.fileId, hit.categoryId, hit, lock);
   function migrationdialog_binding($$value) {
     binding_callbacks[$$value ? "unshift" : "push"](() => {
       migrationDialog = $$value;
@@ -9396,6 +9675,7 @@ function instance$1($$self, $$props, $$invalidate) {
     func_3,
     func_4,
     func_5,
+    func_6,
     migrationdialog_binding,
     tageditordialog_binding,
     categoryeditordialog_binding,

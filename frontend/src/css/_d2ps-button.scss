@@ -80,6 +80,17 @@
         width: 100%;
     }
 
+    // カテゴリ・タブ末尾の「＋ 追加」ボタン（編集モード時のみ）
+    // プロンプトボタンと区別するための仮スタイル。配色は後で調整予定。
+    &.d2ps-btn--add {
+        border: 1px dashed var(--border-color, #888);
+        opacity: 0.85;
+
+        &:hover {
+            opacity: 1;
+        }
+    }
+
     // 削除ボタン。カテゴリ、タグボタンの左隣に出現
     &.d2ps-btn--delete {
         display: flex;

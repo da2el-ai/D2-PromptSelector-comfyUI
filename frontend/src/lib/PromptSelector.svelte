@@ -233,6 +233,7 @@
                         onDeleteItem={(catId, name) => handleDeleteItem(file.fileId, catId, name)}
                         onDeleteCategory={(catId) => handleDeleteCategory(file.fileId, catId)}
                         onSample={(catId, item, lock) => handleSample(file.fileId, catId, item, lock)}
+                        onAddItem={(catId) => editorDialog.openAdd(file.fileId, catId)}
                     />
                 {/each}
                 <!-- 検索（常にDOM、display で表示切替） -->

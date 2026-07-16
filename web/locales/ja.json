@@ -44,6 +44,8 @@
     "tag.field.newFileName": "新しいファイル名",
     "tag.field.newCategoryName": "新しいカテゴリ名",
     "tag.error.duplicate": "同じアイテムが存在します",
+    "tag.addTo.category": "このカテゴリに追加",
+    "tag.addTo.file": "このタブに追加",
     "tag.delete.tooltip": "削除",
     "tag.delete.confirm.title": "タグを削除",
     "tag.delete.confirm.message": "「{name}」を削除しますか？",
