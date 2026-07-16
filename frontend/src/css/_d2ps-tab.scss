@@ -1,6 +1,11 @@
 .d2ps-tab{
-    display: flex;    
+    display: flex;
+    flex-wrap: wrap;
     gap: .3em;
+    // タブが増えても高さが伸びすぎないよう、約3行分で打ち止めて縦スクロール
+    // 2rem = ボタン高（h-8）、.3em = gap
+    max-height: calc(3 * 2rem + 2 * .3em);
+    overflow-y: auto;
 }
 
 .d2ps-tab__button{
