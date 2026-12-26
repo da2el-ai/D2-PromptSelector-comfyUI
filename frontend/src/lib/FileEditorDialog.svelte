@@ -56,13 +56,10 @@
         saving = true;
         errorMsg = '';
         try {
-            const res = await apiPostWithBackup<{ success?: boolean; error?: string }>(
-                '/edit_file',
-                {
-                    file: origFileName,
-                    new_file_name: newId,
-                },
-            );
+            const res = await apiPostWithBackup<{ success?: boolean; error?: string }>('/edit_file', {
+                file: origFileName,
+                new_file_name: newId,
+            });
             const translate = get(t);
             if (res.error === 'duplicate') {
                 errorMsg = translate('file.error.duplicate');
@@ -102,7 +99,7 @@
         <!-- ファイル名 -->
         <label class="d2ps-dialog__label">
             <span>{$t('file.field.name')}</span>
-            <input class="d2ps-dialog__input" type="text" bind:value={fileName} />
+            <input class="d2ps-dialog__input {Constants.CSS_CLASS_INPUT}" type="text" bind:value={fileName} />
         </label>
 
         <!-- エラー・重複 -->
@@ -118,14 +115,14 @@
         <!-- ボタン -->
         <div class="d2ps-dialog__buttons">
             <button
-                class="{Constants.CSS_CLASS_BUTTON_BASE} {Constants.CSS_CLSSS_BUTTON_PRIMARY}"
+                class="{Constants.CSS_CLASS_BUTTON_BASE} {Constants.CSS_CLASS_BUTTON_PRIMARY}"
                 on:click={handleSave}
                 disabled={!canSave}
             >
                 {saving ? $t('common.saving') : $t('common.save')}
             </button>
             <button
-                class="{Constants.CSS_CLASS_BUTTON_BASE} {Constants.CSS_CLSSS_BUTTON_SECONDARY}"
+                class="{Constants.CSS_CLASS_BUTTON_BASE} {Constants.CSS_CLASS_BUTTON_SECONDARY}"
                 on:click={handleCancel}>{$t('common.cancel')}</button
             >
         </div>

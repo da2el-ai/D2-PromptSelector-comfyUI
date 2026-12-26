@@ -1,14 +1,15 @@
 dialog.d2ps-dialog-root {
     min-width: 360px;
+    margin: auto;
     padding: 0;
-    background: var(--p-dialog-background, #2a2a2a);
-    border: 1px solid var(--p-dialog-border-color);
+    background: var(--comfy-menu-bg, #2a2a2a);
+    border: 1px solid var(--border-default);
     border-radius: 8px;
-    color: var(--p-dialog-color, #fff);
+    color: var(--foreground, #fff);
     box-shadow: none;
 
     &::backdrop {
-        background: var(--p-mask-background);
+        background: color-mix(in oklab, var(--color-black) 70%, transparent);
     }
 
 
@@ -44,15 +45,20 @@ dialog.d2ps-dialog-root {
         font-size: 0.85rem;
     }
 
-    .d2ps-dialog__select,
-    .d2ps-dialog__input {
-        background-color: var(--p-inputtext-background, #090909);
-        color: var(--p-inputtext-color, #fff);
-        border: 1px solid var(--p-inputtext-border-color, #666);
-        border-radius: 4px;
-        padding: 0.5rem 0.75rem;
-        font-size: 1rem;
-        flex: 1;
+    // .d2ps-dialog__select,
+    // .d2ps-dialog__input {
+    //     background-color: var(--p-inputtext-background, #090909);
+    //     color: var(--p-inputtext-color, #fff);
+    //     border: 1px solid var(--p-inputtext-border-color, #666);
+    //     border-radius: 4px;
+    //     padding: 0.5rem 0.75rem;
+    //     font-size: 1rem;
+    //     flex: 1;
+    // }
+
+    .d2ps-dialog__select {
+        width: 100%;
+        appearance: auto;
     }
 
     .d2ps-dialog__row {
@@ -92,7 +98,7 @@ dialog.d2ps-dialog-root {
         justify-content: center;
         min-height: 100px;
         padding: 8px;
-        border: dashed 1px var(--p-tieredmenu-separator-border-color, #555);
+        border: dashed 1px var(--border-default, #555);
         border-radius: 4px;
     }
 

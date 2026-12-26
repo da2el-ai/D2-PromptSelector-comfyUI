@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { createEventDispatcher, } from 'svelte';
+    import { createEventDispatcher } from 'svelte';
     import { get } from 'svelte/store';
     import { Constants } from '../Constants';
     import {
@@ -185,7 +185,10 @@
                 // 新規追加：temp 保存（保存時に add_item へ渡してリネーム）
                 const res = await uploadImageTemp(file, file.name);
                 if (res.error) {
-                    imageError = res.error === 'invalid_format' ? get(t)('tag.image.invalidFormat') : get(t)('common.error.generic');
+                    imageError =
+                        res.error === 'invalid_format'
+                            ? get(t)('tag.image.invalidFormat')
+                            : get(t)('common.error.generic');
                     return;
                 }
                 imageFilename = res.image ?? '';
@@ -193,7 +196,10 @@
                 // 編集：元の項目へ即時登録（差し替え）。対象は orig（YAML 上の現在値）
                 const res = await uploadImage(origFileId, origCategoryId, origName, file, file.name);
                 if (res.error) {
-                    imageError = res.error === 'invalid_format' ? get(t)('tag.image.invalidFormat') : get(t)('common.error.generic');
+                    imageError =
+                        res.error === 'invalid_format'
+                            ? get(t)('tag.image.invalidFormat')
+                            : get(t)('common.error.generic');
                     return;
                 }
                 imageFilename = res.image ?? '';
@@ -292,13 +298,17 @@
             <span>{$t('tag.field.file')}</span>
             <div class="d2ps-dialog__row">
                 {#if !isNewFile}
-                    <select class="d2ps-dialog__select" bind:value={fileId} on:change={handleFileChange}>
+                    <select
+                        class="d2ps-dialog__select {Constants.CSS_CLASS_SELECT}"
+                        bind:value={fileId}
+                        on:change={handleFileChange}
+                    >
                         {#each files as f (f.fileId)}
                             <option value={f.fileId}>{f.fileId}</option>
                         {/each}
                     </select>
                     <button
-                        class="{Constants.CSS_CLASS_BUTTON_BASE} {Constants.CSS_CLSSS_BUTTON_PRIMARY} d2ps-dialog__new-btn"
+                        class="{Constants.CSS_CLASS_BUTTON_BASE} {Constants.CSS_CLASS_BUTTON_PRIMARY} d2ps-dialog__new-btn"
                         on:click={() => {
                             isNewFile = true;
                             newFileName = '';
@@ -306,13 +316,13 @@
                     >
                 {:else}
                     <input
-                        class="d2ps-dialog__input"
+                        class="d2ps-dialog__input {Constants.CSS_CLASS_INPUT}"
                         type="text"
                         placeholder={$t('tag.field.newFileName')}
                         bind:value={newFileName}
                     />
                     <button
-                        class="{Constants.CSS_CLASS_BUTTON_BASE} {Constants.CSS_CLSSS_BUTTON_PRIMARY} d2ps-dialog__new-btn"
+                        class="{Constants.CSS_CLASS_BUTTON_BASE} {Constants.CSS_CLASS_BUTTON_PRIMARY} d2ps-dialog__new-btn"
                         on:click={() => {
                             isNewFile = false;
                         }}>{$t('common.existing')}</button
@@ -326,13 +336,13 @@
             <span>{$t('tag.field.category')}</span>
             <div class="d2ps-dialog__row">
                 {#if !isNewCategory}
-                    <select class="d2ps-dialog__select" bind:value={categoryId}>
+                    <select class="d2ps-dialog__select {Constants.CSS_CLASS_SELECT}" bind:value={categoryId}>
                         {#each categories as cat (cat)}
                             <option value={cat}>{cat}</option>
                         {/each}
                     </select>
                     <button
-                        class="{Constants.CSS_CLASS_BUTTON_BASE} {Constants.CSS_CLSSS_BUTTON_PRIMARY} d2ps-dialog__new-btn"
+                        class="{Constants.CSS_CLASS_BUTTON_BASE} {Constants.CSS_CLASS_BUTTON_PRIMARY} d2ps-dialog__new-btn"
                         on:click={() => {
                             isNewCategory = true;
                             newCategoryName = '';
@@ -340,14 +350,14 @@
                     >
                 {:else}
                     <input
-                        class="d2ps-dialog__input"
+                        class="d2ps-dialog__input {Constants.CSS_CLASS_INPUT}"
                         type="text"
                         placeholder={$t('tag.field.newCategoryName')}
                         bind:value={newCategoryName}
                     />
                     {#if !isNewFile}
                         <button
-                            class="{Constants.CSS_CLASS_BUTTON_BASE} {Constants.CSS_CLSSS_BUTTON_PRIMARY} d2ps-dialog__new-btn"
+                            class="{Constants.CSS_CLASS_BUTTON_BASE} {Constants.CSS_CLASS_BUTTON_PRIMARY} d2ps-dialog__new-btn"
                             on:click={() => {
                                 isNewCategory = false;
                             }}>{$t('common.existing')}</button
@@ -360,13 +370,13 @@
         <!-- 名前 -->
         <label class="d2ps-dialog__label">
             <span>{$t('tag.field.name')}</span>
-            <input class="d2ps-dialog__input" type="text" bind:value={name} />
+            <input class="d2ps-dialog__input {Constants.CSS_CLASS_INPUT}" type="text" bind:value={name} />
         </label>
 
         <!-- プロンプト -->
         <label class="d2ps-dialog__label">
             <span>{$t('tag.field.prompt')}</span>
-            <textarea class="d2ps-dialog__input" bind:value={prompt}></textarea>
+            <textarea class="d2ps-dialog__input {Constants.CSS_CLASS_INPUT}" bind:value={prompt}></textarea>
         </label>
 
         <!-- 画像 -->
@@ -411,14 +421,14 @@
         <!-- ボタン -->
         <div class="d2ps-dialog__buttons">
             <button
-                class="{Constants.CSS_CLASS_BUTTON_BASE} {Constants.CSS_CLSSS_BUTTON_PRIMARY}"
+                class="{Constants.CSS_CLASS_BUTTON_BASE} {Constants.CSS_CLASS_BUTTON_PRIMARY}"
                 on:click={handleSave}
                 disabled={!canSave}
             >
                 {saving ? $t('common.saving') : $t('common.save')}
             </button>
             <button
-                class="{Constants.CSS_CLASS_BUTTON_BASE} {Constants.CSS_CLSSS_BUTTON_SECONDARY}"
+                class="{Constants.CSS_CLASS_BUTTON_BASE} {Constants.CSS_CLASS_BUTTON_SECONDARY}"
                 on:click={handleCancel}>{$t('common.cancel')}</button
             >
         </div>

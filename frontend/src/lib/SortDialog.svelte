@@ -451,7 +451,7 @@
         </div>
 
         <div class="d2ps-dialog__buttons">
-            <button class="{Constants.CSS_CLASS_BUTTON_BASE} {Constants.CSS_CLSSS_BUTTON_SECONDARY}" on:click={close}
+            <button class="{Constants.CSS_CLASS_BUTTON_BASE} {Constants.CSS_CLASS_BUTTON_SECONDARY}" on:click={close}
                 >{$t('common.close')}</button
             >
         </div>

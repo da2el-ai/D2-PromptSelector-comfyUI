@@ -55,7 +55,7 @@
   grid-template-rows: auto max-content 1fr;
   gap: 8px;
   padding: 8px;
-  border: solid 1px var(--p-tieredmenu-separator-border-color);
+  border: solid 1px var(--border-default);
   border-radius: var(--block-radius, 8px);
   transition: 0.2s;
   overflow: hidden;
@@ -105,7 +105,7 @@
 .d2ps-sample__placeholder {
   width: 100%;
   height: 100%;
-  border: dashed 1px var(--p-tieredmenu-separator-border-color);
+  border: dashed 1px var(--border-default);
   border-radius: 4px;
   opacity: 0.4;
   display: flex;
@@ -261,7 +261,7 @@
   flex-direction: column;
   flex-wrap: nowrap;
   padding: 8px;
-  border: solid 1px var(--p-tieredmenu-separator-border-color);
+  border: solid 1px var(--border-default);
 }
 
 .d2ps-tab {
@@ -276,10 +276,10 @@
   background-color: transparent;
 }
 .d2ps-tab__button:hover {
-  background-color: var(--interface-menu-component-surface-selected);
+  background-color: var(--secondary);
 }
 .d2ps-tab__button[data-active=true] {
-  background-color: var(--interface-menu-component-surface-selected);
+  background-color: var(--secondary);
 }
 
 .d2ps-search {
@@ -300,15 +300,16 @@
 
 dialog.d2ps-dialog-root {
   min-width: 360px;
+  margin: auto;
   padding: 0;
-  background: var(--p-dialog-background, #2a2a2a);
-  border: 1px solid var(--p-dialog-border-color);
+  background: var(--comfy-menu-bg, #2a2a2a);
+  border: 1px solid var(--border-default);
   border-radius: 8px;
-  color: var(--p-dialog-color, #fff);
+  color: var(--foreground, #fff);
   box-shadow: none;
 }
 dialog.d2ps-dialog-root::backdrop {
-  background: var(--p-mask-background);
+  background: color-mix(in oklab, var(--color-black) 70%, transparent);
 }
 dialog.d2ps-dialog-root .d2ps-dialog {
   padding: 24px;
@@ -336,15 +337,9 @@ dialog.d2ps-dialog-root .d2ps-dialog__label {
   gap: 4px;
   font-size: 0.85rem;
 }
-dialog.d2ps-dialog-root .d2ps-dialog__select,
-dialog.d2ps-dialog-root .d2ps-dialog__input {
-  background-color: var(--p-inputtext-background, #090909);
-  color: var(--p-inputtext-color, #fff);
-  border: 1px solid var(--p-inputtext-border-color, #666);
-  border-radius: 4px;
-  padding: 0.5rem 0.75rem;
-  font-size: 1rem;
-  flex: 1;
+dialog.d2ps-dialog-root .d2ps-dialog__select {
+  width: 100%;
+  appearance: auto;
 }
 dialog.d2ps-dialog-root .d2ps-dialog__row {
   display: flex;
@@ -372,7 +367,7 @@ dialog.d2ps-dialog-root .d2ps-image-drop {
   justify-content: center;
   min-height: 100px;
   padding: 8px;
-  border: dashed 1px var(--p-tieredmenu-separator-border-color, #555);
+  border: dashed 1px var(--border-default, #555);
   border-radius: 4px;
 }
 dialog.d2ps-dialog-root .d2ps-image-drop--dragover {
@@ -408,13 +403,13 @@ dialog.d2ps-dialog-root .d2ps-image-thumb img {
   align-items: center;
   padding-right: 0.5em;
   align-items: center;
-  background-color: rgb(from var(--p-dialog-color) r g b/0.05);
+  background-color: rgb(from var(--foreground) r g b/0.05);
   border-radius: 3px;
   cursor: pointer;
   user-select: none;
 }
 .d2ps-sort-row:hover {
-  background-color: rgb(from var(--p-dialog-color) r g b/0.1);
+  background-color: rgb(from var(--foreground) r g b/0.1);
 }
 .d2ps-sort-row .d2ps-sort-row__label {
   flex: 1;

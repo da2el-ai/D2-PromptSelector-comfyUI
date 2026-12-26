@@ -66,12 +66,12 @@
         />
         <div class="d2ps-dialog__buttons">
             <button
-                class="{Constants.CSS_CLASS_BUTTON_BASE} {Constants.CSS_CLSSS_BUTTON_DESTRUCTIVE}"
+                class="{Constants.CSS_CLASS_BUTTON_BASE} {Constants.CSS_CLASS_BUTTON_DESTRUCTIVE}"
                 disabled={!canDelete}
                 on:click={handleConfirm}>{$t('common.delete')}</button
             >
             <button
-                class="{Constants.CSS_CLASS_BUTTON_BASE} {Constants.CSS_CLSSS_BUTTON_SECONDARY}"
+                class="{Constants.CSS_CLASS_BUTTON_BASE} {Constants.CSS_CLASS_BUTTON_SECONDARY}"
                 on:click={handleCancel}>{$t('common.cancel')}</button
             >
         </div>

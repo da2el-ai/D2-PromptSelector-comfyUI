@@ -123,7 +123,10 @@
         const translate = get(t);
         const ok = await confirmDialog.open({
             title: translate('tag.delete.confirm.title'),
-            message: translate('tag.delete.confirm.message', { name: itemName }) + '\n\n' + translate('sample.deleteWarning'),
+            message:
+                translate('tag.delete.confirm.message', { name: itemName }) +
+                '\n\n' +
+                translate('sample.deleteWarning'),
             confirmLabel: translate('common.delete'),
         });
         if (!ok) return;
@@ -141,7 +144,10 @@
         const translate = get(t);
         const ok = await confirmDialog.open({
             title: translate('category.delete.confirm.title'),
-            message: translate('category.delete.confirm.message', { name: categoryId }) + '\n\n' + translate('sample.deleteWarning'),
+            message:
+                translate('category.delete.confirm.message', { name: categoryId }) +
+                '\n\n' +
+                translate('sample.deleteWarning'),
             confirmLabel: translate('common.delete'),
         });
         if (!ok) return;
@@ -182,40 +188,40 @@
             <!-- 編集ボタン（左端） -->
             {#if $isEditMode}
                 <button
-                    class="{Constants.CSS_CLASS_BUTTON_BASE} {Constants.CSS_CLSSS_BUTTON_DESTRUCTIVE} d2ps-btn d2ps-btn--controller"
+                    class="{Constants.CSS_CLASS_BUTTON_BASE} {Constants.CSS_CLASS_BUTTON_DESTRUCTIVE} d2ps-btn d2ps-btn--controller"
                     on:click={handleEditClick}>{$t('button.editDone')}</button
                 >
             {:else}
                 <button
-                    class="{Constants.CSS_CLASS_BUTTON_BASE} {Constants.CSS_CLSSS_BUTTON_SECONDARY} d2ps-btn d2ps-btn--controller"
+                    class="{Constants.CSS_CLASS_BUTTON_BASE} {Constants.CSS_CLASS_BUTTON_SECONDARY} d2ps-btn d2ps-btn--controller"
                     on:click={handleEditClick}>{$t('button.edit')}</button
                 >
             {/if}
             {#if $isEditMode}
                 <!-- タグ追加ボタン -->
                 <button
-                    class="{Constants.CSS_CLASS_BUTTON_BASE} {Constants.CSS_CLSSS_BUTTON_PRIMARY} d2ps-btn d2ps-btn--controller"
+                    class="{Constants.CSS_CLASS_BUTTON_BASE} {Constants.CSS_CLASS_BUTTON_PRIMARY} d2ps-btn d2ps-btn--controller"
                     on:click={handleAddTag}>{$t('button.add')}</button
                 >
                 <!-- 並び順ボタン -->
                 <button
-                    class="{Constants.CSS_CLASS_BUTTON_BASE} {Constants.CSS_CLSSS_BUTTON_PRIMARY} d2ps-btn d2ps-btn--controller"
+                    class="{Constants.CSS_CLASS_BUTTON_BASE} {Constants.CSS_CLASS_BUTTON_PRIMARY} d2ps-btn d2ps-btn--controller"
                     on:click={handleOpenSort}>{$t('button.sort')}</button
                 >
             {/if}
             <!-- 再読み込みボタン -->
             <button
-                class="{Constants.CSS_CLASS_BUTTON_BASE} {Constants.CSS_CLSSS_BUTTON_SECONDARY} d2ps-btn d2ps-btn--controller"
+                class="{Constants.CSS_CLASS_BUTTON_BASE} {Constants.CSS_CLASS_BUTTON_SECONDARY} d2ps-btn d2ps-btn--controller"
                 on:click={handleReload}>{$t('button.reload')}</button
             >
             <!-- サンプルビュー表示/非表示トグル（状態の見た目は持たせない） -->
             <button
-                class="{Constants.CSS_CLASS_BUTTON_BASE} {Constants.CSS_CLSSS_BUTTON_SECONDARY} d2ps-btn d2ps-btn--controller"
+                class="{Constants.CSS_CLASS_BUTTON_BASE} {Constants.CSS_CLASS_BUTTON_SECONDARY} d2ps-btn d2ps-btn--controller"
                 on:click={() => isSampleVisible.update((v) => !v)}>{$t('button.sample')}</button
             >
             <!-- 閉じるボタン -->
             <button
-                class="{Constants.CSS_CLASS_BUTTON_BASE} {Constants.CSS_CLSSS_BUTTON_SECONDARY} d2ps-btn d2ps-btn--controller"
+                class="{Constants.CSS_CLASS_BUTTON_BASE} {Constants.CSS_CLASS_BUTTON_SECONDARY} d2ps-btn d2ps-btn--controller"
                 on:click={handleClose}>✖</button
             >
         </div>

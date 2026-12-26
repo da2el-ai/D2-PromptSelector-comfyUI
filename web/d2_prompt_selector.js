@@ -584,10 +584,14 @@ __publicField(Constants, "API_GET_TAGS", "/D2_prompt-selector/get_tags");
 // サンプル画像の配信ベース URL（prompt_images/ を配信）
 __publicField(Constants, "IMAGE_BASE_URL", "/D2_prompt-selector/images/");
 // ComfyUI 標準ボタンクラス
-__publicField(Constants, "CSS_CLASS_BUTTON_BASE", "inline-flex items-center justify-center cursor-pointer touch-manipulation appearance-none border-none text-sm font-inter transition-colors h-8 rounded-lg px-4 font-light");
-__publicField(Constants, "CSS_CLSSS_BUTTON_PRIMARY", "text-base-foreground bg-primary-background hover:bg-primary-background-hover");
-__publicField(Constants, "CSS_CLSSS_BUTTON_SECONDARY", "text-secondary-foreground bg-secondary-background hover:bg-secondary-background-hover");
-__publicField(Constants, "CSS_CLSSS_BUTTON_DESTRUCTIVE", "text-secondary-foreground bg-destructive-background hover:bg-destructive-background-hover");
+// static CSS_CLASS_BUTTON_BASE =
+//   'inline-flex items-center justify-center cursor-pointer touch-manipulation appearance-none border-none text-sm font-inter transition-colors h-8 rounded-lg px-4 font-light';
+__publicField(Constants, "CSS_CLASS_BUTTON_BASE", "inline-flex cursor-pointer touch-manipulation appearance-none items-center justify-center rounded-md border-none font-inter text-sm whitespace-nowrap transition-colors px-4 font-light h-8");
+__publicField(Constants, "CSS_CLASS_BUTTON_PRIMARY", " text-foreground bg-primary hover:bg-primary/90");
+__publicField(Constants, "CSS_CLASS_BUTTON_SECONDARY", " text-foreground bg-secondary hover:bg-accent");
+__publicField(Constants, "CSS_CLASS_BUTTON_DESTRUCTIVE", "text-foreground bg-destructive hover:bg-destructive/90");
+__publicField(Constants, "CSS_CLASS_INPUT", "flex h-10 min-w-0 appearance-none rounded-lg border-none bg-secondary px-4 py-2 text-sm text-foreground placeholder:text-muted-foreground focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 aria-invalid:ring-1 aria-invalid:ring-destructive");
+__publicField(Constants, "CSS_CLASS_SELECT", "flex h-10 min-w-0 appearance-none rounded-lg border-none bg-secondary px-4 py-2 text-sm text-foreground placeholder:text-muted-foreground focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 aria-invalid:ring-1 aria-invalid:ring-destructive");
 // アイコン
 __publicField(Constants, "ICON_SEARCH", "🔍");
 // Settings
@@ -1222,7 +1226,7 @@ function create_fragment$f(ctx) {
       );
       t2 = space();
       if (if_block1) if_block1.c();
-      attr(button, "class", Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLSSS_BUTTON_PRIMARY + " d2ps-btn d2ps-btn--tag");
+      attr(button, "class", Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLASS_BUTTON_PRIMARY + " d2ps-btn d2ps-btn--tag");
       attr(button, "data-has-image", button_data_has_image_value = /*image*/
       ctx[4] ? "true" : "false");
       attr(span, "class", "d2ps-btn-wrapper");
@@ -1450,7 +1454,7 @@ function create_fragment$e(ctx) {
         /*label*/
         ctx[0]
       );
-      attr(button, "class", button_class_value = Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLSSS_BUTTON_SECONDARY + " d2ps-btn d2ps-btn--random" + /*prompt*/
+      attr(button, "class", button_class_value = Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLASS_BUTTON_SECONDARY + " d2ps-btn d2ps-btn--random" + /*prompt*/
       (ctx[1] ? "" : " d2ps-btn--none") + " d2ps-btn");
       attr(span, "class", "d2ps-btn-wrapper");
       set_style(span, "width", "100%");
@@ -1503,7 +1507,7 @@ function create_fragment$e(ctx) {
         ctx2[0]
       );
       if (dirty & /*prompt*/
-      2 && button_class_value !== (button_class_value = Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLSSS_BUTTON_SECONDARY + " d2ps-btn d2ps-btn--random" + /*prompt*/
+      2 && button_class_value !== (button_class_value = Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLASS_BUTTON_SECONDARY + " d2ps-btn d2ps-btn--random" + /*prompt*/
       (ctx2[1] ? "" : " d2ps-btn--none") + " d2ps-btn")) {
         attr(button, "class", button_class_value);
       }
@@ -2151,7 +2155,7 @@ function create_fragment$c(ctx) {
       span = element("span");
       button = element("button");
       t_1 = text(t_1_value);
-      attr(button, "class", Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLSSS_BUTTON_SECONDARY + " d2ps-btn d2ps-btn--add");
+      attr(button, "class", Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLASS_BUTTON_SECONDARY + " d2ps-btn d2ps-btn--add");
       attr(
         button,
         "title",
@@ -4047,8 +4051,8 @@ function create_fragment$8(ctx) {
       button1 = element("button");
       t3 = text(t3_value);
       attr(p, "class", "d2ps-dialog__message");
-      attr(button0, "class", Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLSSS_BUTTON_PRIMARY);
-      attr(button1, "class", Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLSSS_BUTTON_SECONDARY);
+      attr(button0, "class", Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLASS_BUTTON_PRIMARY);
+      attr(button1, "class", Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLASS_BUTTON_SECONDARY);
       attr(div0, "class", "d2ps-dialog__buttons");
       attr(div1, "class", "d2ps-dialog");
       attr(dialog_1, "class", "d2ps-dialog-root");
@@ -4168,11 +4172,11 @@ function create_else_block_2(ctx) {
       t0 = space();
       button = element("button");
       t1 = text(t1_value);
-      attr(input, "class", "d2ps-dialog__input");
+      attr(input, "class", "d2ps-dialog__input " + Constants.CSS_CLASS_INPUT);
       attr(input, "type", "text");
       attr(input, "placeholder", input_placeholder_value = /*$t*/
       ctx[20]("tag.field.newFileName"));
-      attr(button, "class", Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLSSS_BUTTON_PRIMARY + " d2ps-dialog__new-btn");
+      attr(button, "class", Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLASS_BUTTON_PRIMARY + " d2ps-dialog__new-btn");
     },
     m(target, anchor) {
       insert(target, input, anchor);
@@ -4267,7 +4271,7 @@ function create_if_block_6(ctx) {
       t0 = space();
       button = element("button");
       t1 = text(t1_value);
-      attr(select, "class", "d2ps-dialog__select");
+      attr(select, "class", "d2ps-dialog__select " + Constants.CSS_CLASS_SELECT);
       if (
         /*fileId*/
         ctx[1] === void 0
@@ -4275,7 +4279,7 @@ function create_if_block_6(ctx) {
         /*select_change_handler*/
         ctx[37].call(select)
       ));
-      attr(button, "class", Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLSSS_BUTTON_PRIMARY + " d2ps-dialog__new-btn");
+      attr(button, "class", Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLASS_BUTTON_PRIMARY + " d2ps-dialog__new-btn");
     },
     m(target, anchor) {
       insert(target, select, anchor);
@@ -4409,7 +4413,7 @@ function create_else_block_1(ctx) {
       t_1 = space();
       if (if_block) if_block.c();
       if_block_anchor = empty();
-      attr(input, "class", "d2ps-dialog__input");
+      attr(input, "class", "d2ps-dialog__input " + Constants.CSS_CLASS_INPUT);
       attr(input, "type", "text");
       attr(input, "placeholder", input_placeholder_value = /*$t*/
       ctx[20]("tag.field.newCategoryName"));
@@ -4510,7 +4514,7 @@ function create_if_block_4(ctx) {
       t0 = space();
       button = element("button");
       t1 = text(t1_value);
-      attr(select, "class", "d2ps-dialog__select");
+      attr(select, "class", "d2ps-dialog__select " + Constants.CSS_CLASS_SELECT);
       if (
         /*categoryId*/
         ctx[2] === void 0
@@ -4518,7 +4522,7 @@ function create_if_block_4(ctx) {
         /*select_change_handler_1*/
         ctx[41].call(select)
       ));
-      attr(button, "class", Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLSSS_BUTTON_PRIMARY + " d2ps-dialog__new-btn");
+      attr(button, "class", Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLASS_BUTTON_PRIMARY + " d2ps-dialog__new-btn");
     },
     m(target, anchor) {
       insert(target, select, anchor);
@@ -4602,7 +4606,7 @@ function create_if_block_5(ctx) {
     c() {
       button = element("button");
       t_1 = text(t_1_value);
-      attr(button, "class", Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLSSS_BUTTON_PRIMARY + " d2ps-dialog__new-btn");
+      attr(button, "class", Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLASS_BUTTON_PRIMARY + " d2ps-dialog__new-btn");
     },
     m(target, anchor) {
       insert(target, button, anchor);
@@ -5064,10 +5068,10 @@ function create_fragment$7(ctx) {
       attr(label0, "class", "d2ps-dialog__label");
       attr(div1, "class", "d2ps-dialog__row");
       attr(label1, "class", "d2ps-dialog__label");
-      attr(input, "class", "d2ps-dialog__input");
+      attr(input, "class", "d2ps-dialog__input " + Constants.CSS_CLASS_INPUT);
       attr(input, "type", "text");
       attr(label2, "class", "d2ps-dialog__label");
-      attr(textarea, "class", "d2ps-dialog__input");
+      attr(textarea, "class", "d2ps-dialog__input " + Constants.CSS_CLASS_INPUT);
       attr(label3, "class", "d2ps-dialog__label");
       attr(div2, "class", "d2ps-image-drop");
       toggle_class(
@@ -5077,10 +5081,10 @@ function create_fragment$7(ctx) {
         ctx[17]
       );
       attr(div3, "class", "d2ps-dialog__label");
-      attr(button0, "class", Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLSSS_BUTTON_PRIMARY);
+      attr(button0, "class", Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLASS_BUTTON_PRIMARY);
       button0.disabled = button0_disabled_value = !/*canSave*/
       ctx[18];
-      attr(button1, "class", Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLSSS_BUTTON_SECONDARY);
+      attr(button1, "class", Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLASS_BUTTON_SECONDARY);
       attr(div4, "class", "d2ps-dialog__buttons");
       attr(div5, "class", "d2ps-dialog d2ps-dialog--editor");
       attr(dialog_1, "class", "d2ps-dialog-root");
@@ -5728,11 +5732,11 @@ function create_else_block$1(ctx) {
       t0 = space();
       button = element("button");
       t1 = text(t1_value);
-      attr(input, "class", "d2ps-dialog__input");
+      attr(input, "class", "d2ps-dialog__input " + Constants.CSS_CLASS_INPUT);
       attr(input, "type", "text");
       attr(input, "placeholder", input_placeholder_value = /*$t*/
       ctx[10]("category.field.newFileName"));
-      attr(button, "class", Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLSSS_BUTTON_PRIMARY + " d2ps-dialog__new-btn");
+      attr(button, "class", Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLASS_BUTTON_PRIMARY + " d2ps-dialog__new-btn");
     },
     m(target, anchor) {
       insert(target, input, anchor);
@@ -5827,7 +5831,7 @@ function create_if_block_2$2(ctx) {
       t0 = space();
       button = element("button");
       t1 = text(t1_value);
-      attr(select, "class", "d2ps-dialog__select");
+      attr(select, "class", "d2ps-dialog__select " + Constants.CSS_CLASS_SELECT);
       if (
         /*fileId*/
         ctx[0] === void 0
@@ -5835,7 +5839,7 @@ function create_if_block_2$2(ctx) {
         /*select_change_handler*/
         ctx[18].call(select)
       ));
-      attr(button, "class", Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLSSS_BUTTON_PRIMARY + " d2ps-dialog__new-btn");
+      attr(button, "class", Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLASS_BUTTON_PRIMARY + " d2ps-dialog__new-btn");
     },
     m(target, anchor) {
       insert(target, select, anchor);
@@ -6111,13 +6115,13 @@ function create_fragment$6(ctx) {
       attr(h3, "class", "d2ps-dialog__title");
       attr(div0, "class", "d2ps-dialog__row");
       attr(label0, "class", "d2ps-dialog__label");
-      attr(input, "class", "d2ps-dialog__input");
+      attr(input, "class", "d2ps-dialog__input " + Constants.CSS_CLASS_INPUT);
       attr(input, "type", "text");
       attr(label1, "class", "d2ps-dialog__label");
-      attr(button0, "class", Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLSSS_BUTTON_PRIMARY);
+      attr(button0, "class", Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLASS_BUTTON_PRIMARY);
       button0.disabled = button0_disabled_value = !/*canSave*/
       ctx[9];
-      attr(button1, "class", Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLSSS_BUTTON_SECONDARY);
+      attr(button1, "class", Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLASS_BUTTON_SECONDARY);
       attr(div1, "class", "d2ps-dialog__buttons");
       attr(div2, "class", "d2ps-dialog");
       attr(dialog_1, "class", "d2ps-dialog-root");
@@ -7326,7 +7330,7 @@ function create_fragment$5(ctx) {
       t3 = text(t3_value);
       attr(h3, "class", "d2ps-dialog__title");
       attr(div0, "class", "d2ps-sort-tree text-sm font-inter font-light");
-      attr(button, "class", Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLSSS_BUTTON_SECONDARY);
+      attr(button, "class", Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLASS_BUTTON_SECONDARY);
       attr(div1, "class", "d2ps-dialog__buttons");
       attr(div2, "class", "d2ps-dialog d2ps-dialog--sort");
       attr(dialog_1, "class", "d2ps-dialog-root");
@@ -7808,8 +7812,8 @@ function create_fragment$4(ctx) {
         ctx[4]
       );
       attr(p, "class", "d2ps-dialog__message");
-      attr(button0, "class", Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLSSS_BUTTON_PRIMARY);
-      attr(button1, "class", Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLSSS_BUTTON_SECONDARY);
+      attr(button0, "class", Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLASS_BUTTON_PRIMARY);
+      attr(button1, "class", Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLASS_BUTTON_SECONDARY);
       attr(div0, "class", "d2ps-dialog__buttons");
       attr(div1, "class", "d2ps-dialog");
       attr(dialog_1, "class", "d2ps-dialog-root");
@@ -8049,10 +8053,10 @@ function create_fragment$3(ctx) {
         ctx[0]
       );
       attr(input, "autocomplete", "off");
-      attr(button0, "class", Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLSSS_BUTTON_DESTRUCTIVE);
+      attr(button0, "class", Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLASS_BUTTON_DESTRUCTIVE);
       button0.disabled = button0_disabled_value = !/*canDelete*/
       ctx[5];
-      attr(button1, "class", Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLSSS_BUTTON_SECONDARY);
+      attr(button1, "class", Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLASS_BUTTON_SECONDARY);
       attr(div0, "class", "d2ps-dialog__buttons");
       attr(div1, "class", "d2ps-dialog d2ps-dialog--file-delete");
       attr(dialog_1, "class", "d2ps-dialog-root");
@@ -8429,13 +8433,13 @@ function create_fragment$2(ctx) {
       button1 = element("button");
       t9 = text(t9_value);
       attr(h3, "class", "d2ps-dialog__title");
-      attr(input, "class", "d2ps-dialog__input");
+      attr(input, "class", "d2ps-dialog__input " + Constants.CSS_CLASS_INPUT);
       attr(input, "type", "text");
       attr(label, "class", "d2ps-dialog__label");
-      attr(button0, "class", Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLSSS_BUTTON_PRIMARY);
+      attr(button0, "class", Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLASS_BUTTON_PRIMARY);
       button0.disabled = button0_disabled_value = !/*canSave*/
       ctx[6];
-      attr(button1, "class", Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLSSS_BUTTON_SECONDARY);
+      attr(button1, "class", Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLASS_BUTTON_SECONDARY);
       attr(div0, "class", "d2ps-dialog__buttons");
       attr(div1, "class", "d2ps-dialog");
       attr(dialog_1, "class", "d2ps-dialog-root");
@@ -8815,9 +8819,9 @@ function create_if_block(ctx) {
       create_component(tabnavi.$$.fragment);
       t10 = space();
       create_component(sampleview.$$.fragment);
-      attr(button0, "class", Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLSSS_BUTTON_SECONDARY + " d2ps-btn d2ps-btn--controller");
-      attr(button1, "class", Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLSSS_BUTTON_SECONDARY + " d2ps-btn d2ps-btn--controller");
-      attr(button2, "class", Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLSSS_BUTTON_SECONDARY + " d2ps-btn d2ps-btn--controller");
+      attr(button0, "class", Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLASS_BUTTON_SECONDARY + " d2ps-btn d2ps-btn--controller");
+      attr(button1, "class", Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLASS_BUTTON_SECONDARY + " d2ps-btn d2ps-btn--controller");
+      attr(button2, "class", Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLASS_BUTTON_SECONDARY + " d2ps-btn d2ps-btn--controller");
       attr(div0, "class", "d2ps-controller");
       attr(div1, "class", "d2ps-tag-container");
       attr(div2, "class", "d2ps-tag-wrapper");
@@ -8975,7 +8979,7 @@ function create_else_block(ctx) {
     c() {
       button = element("button");
       t_1 = text(t_1_value);
-      attr(button, "class", Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLSSS_BUTTON_SECONDARY + " d2ps-btn d2ps-btn--controller");
+      attr(button, "class", Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLASS_BUTTON_SECONDARY + " d2ps-btn d2ps-btn--controller");
     },
     m(target, anchor) {
       insert(target, button, anchor);
@@ -9017,7 +9021,7 @@ function create_if_block_2(ctx) {
     c() {
       button = element("button");
       t_1 = text(t_1_value);
-      attr(button, "class", Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLSSS_BUTTON_DESTRUCTIVE + " d2ps-btn d2ps-btn--controller");
+      attr(button, "class", Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLASS_BUTTON_DESTRUCTIVE + " d2ps-btn d2ps-btn--controller");
     },
     m(target, anchor) {
       insert(target, button, anchor);
@@ -9069,8 +9073,8 @@ function create_if_block_1(ctx) {
       t1 = space();
       button1 = element("button");
       t2 = text(t2_value);
-      attr(button0, "class", Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLSSS_BUTTON_PRIMARY + " d2ps-btn d2ps-btn--controller");
-      attr(button1, "class", Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLSSS_BUTTON_PRIMARY + " d2ps-btn d2ps-btn--controller");
+      attr(button0, "class", Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLASS_BUTTON_PRIMARY + " d2ps-btn d2ps-btn--controller");
+      attr(button1, "class", Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLASS_BUTTON_PRIMARY + " d2ps-btn d2ps-btn--controller");
     },
     m(target, anchor) {
       insert(target, button0, anchor);
@@ -9700,7 +9704,7 @@ function create_fragment(ctx) {
     c() {
       button = element("button");
       t2 = text("PS");
-      attr(button, "class", Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLSSS_BUTTON_PRIMARY + " d2ps-show-button");
+      attr(button, "class", Constants.CSS_CLASS_BUTTON_BASE + " " + Constants.CSS_CLASS_BUTTON_PRIMARY + " d2ps-show-button");
       attr(
         button,
         "data-location",

@@ -10,7 +10,7 @@
 
 <span class="d2ps-btn-wrapper">
     <button
-        class="{Constants.CSS_CLASS_BUTTON_BASE} {Constants.CSS_CLSSS_BUTTON_SECONDARY} d2ps-btn d2ps-btn--add"
+        class="{Constants.CSS_CLASS_BUTTON_BASE} {Constants.CSS_CLASS_BUTTON_SECONDARY} d2ps-btn d2ps-btn--add"
         {title}
         on:click={onClick}
     >

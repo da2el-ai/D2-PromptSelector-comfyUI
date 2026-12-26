@@ -40,11 +40,7 @@
     })();
 
     $: effectiveFileId = isNewFile ? newFileName.trim() : fileId;
-    $: canSave =
-        categoryName.trim() !== '' &&
-        effectiveFileId !== '' &&
-        !isDuplicate &&
-        !saving;
+    $: canSave = categoryName.trim() !== '' && effectiveFileId !== '' && !isDuplicate && !saving;
 
     // ---- 公開メソッド ----
     export function openEdit(fId: string, catId: string) {
@@ -96,13 +92,13 @@
             <span>{$t('category.field.file')}</span>
             <div class="d2ps-dialog__row">
                 {#if !isNewFile}
-                    <select class="d2ps-dialog__select" bind:value={fileId}>
+                    <select class="d2ps-dialog__select {Constants.CSS_CLASS_SELECT}" bind:value={fileId}>
                         {#each files as f (f.fileId)}
                             <option value={f.fileId}>{f.fileId}</option>
                         {/each}
                     </select>
                     <button
-                        class="{Constants.CSS_CLASS_BUTTON_BASE} {Constants.CSS_CLSSS_BUTTON_PRIMARY} d2ps-dialog__new-btn"
+                        class="{Constants.CSS_CLASS_BUTTON_BASE} {Constants.CSS_CLASS_BUTTON_PRIMARY} d2ps-dialog__new-btn"
                         on:click={() => {
                             isNewFile = true;
                             newFileName = '';
@@ -110,13 +106,13 @@
                     >
                 {:else}
                     <input
-                        class="d2ps-dialog__input"
+                        class="d2ps-dialog__input {Constants.CSS_CLASS_INPUT}"
                         type="text"
                         placeholder={$t('category.field.newFileName')}
                         bind:value={newFileName}
                     />
                     <button
-                        class="{Constants.CSS_CLASS_BUTTON_BASE} {Constants.CSS_CLSSS_BUTTON_PRIMARY} d2ps-dialog__new-btn"
+                        class="{Constants.CSS_CLASS_BUTTON_BASE} {Constants.CSS_CLASS_BUTTON_PRIMARY} d2ps-dialog__new-btn"
                         on:click={() => {
                             isNewFile = false;
                         }}>{$t('common.existing')}</button
@@ -128,7 +124,7 @@
         <!-- カテゴリ名 -->
         <label class="d2ps-dialog__label">
             <span>{$t('category.field.name')}</span>
-            <input class="d2ps-dialog__input" type="text" bind:value={categoryName} />
+            <input class="d2ps-dialog__input {Constants.CSS_CLASS_INPUT}" type="text" bind:value={categoryName} />
         </label>
 
         <!-- エラー・重複 -->
@@ -142,14 +138,14 @@
         <!-- ボタン -->
         <div class="d2ps-dialog__buttons">
             <button
-                class="{Constants.CSS_CLASS_BUTTON_BASE} {Constants.CSS_CLSSS_BUTTON_PRIMARY}"
+                class="{Constants.CSS_CLASS_BUTTON_BASE} {Constants.CSS_CLASS_BUTTON_PRIMARY}"
                 on:click={handleSave}
                 disabled={!canSave}
             >
                 {saving ? $t('common.saving') : $t('common.save')}
             </button>
             <button
-                class="{Constants.CSS_CLASS_BUTTON_BASE} {Constants.CSS_CLSSS_BUTTON_SECONDARY}"
+                class="{Constants.CSS_CLASS_BUTTON_BASE} {Constants.CSS_CLASS_BUTTON_SECONDARY}"
                 on:click={handleCancel}>{$t('common.cancel')}</button
             >
         </div>

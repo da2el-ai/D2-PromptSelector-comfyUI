@@ -1,4 +1,4 @@
-.d2ps-tab{
+.d2ps-tab {
     display: flex;
     flex-wrap: wrap;
     gap: .3em;
@@ -8,7 +8,7 @@
     overflow-y: auto;
 }
 
-.d2ps-tab__button{
+.d2ps-tab__button {
     // --p-button-primary-background: #244f7a;
     // --p-button-primary-border-color: #48729b;
     // --p-button-primary-color: #fff;
@@ -16,11 +16,11 @@
     // border-top: none;
     background-color: transparent;
 
-    &:hover{
-        background-color: var(--interface-menu-component-surface-selected);
+    &:hover {
+        background-color: var(--secondary);
     }
 
-    &[data-active="true"]{
-        background-color: var(--interface-menu-component-surface-selected);
+    &[data-active="true"] {
+        background-color: var(--secondary);
     }
 }

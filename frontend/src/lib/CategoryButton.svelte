@@ -32,7 +32,7 @@
         <button class="d2ps-btn d2ps-btn--delete" on:click={onDelete} title={$t('common.delete')}>x</button>
     {/if}
     <button
-        class="{Constants.CSS_CLASS_BUTTON_BASE} {Constants.CSS_CLSSS_BUTTON_SECONDARY} d2ps-btn d2ps-btn--random{prompt
+        class="{Constants.CSS_CLASS_BUTTON_BASE} {Constants.CSS_CLASS_BUTTON_SECONDARY} d2ps-btn d2ps-btn--random{prompt
             ? ''
             : ' d2ps-btn--none'} d2ps-btn"
         on:click={handleClick}

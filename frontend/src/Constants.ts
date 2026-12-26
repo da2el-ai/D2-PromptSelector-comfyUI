@@ -3,11 +3,16 @@ export class Constants {
   // サンプル画像の配信ベース URL（prompt_images/ を配信）
   static IMAGE_BASE_URL = '/D2_prompt-selector/images/';
   // ComfyUI 標準ボタンクラス
+  // static CSS_CLASS_BUTTON_BASE =
+  //   'inline-flex items-center justify-center cursor-pointer touch-manipulation appearance-none border-none text-sm font-inter transition-colors h-8 rounded-lg px-4 font-light';
   static CSS_CLASS_BUTTON_BASE =
-    'inline-flex items-center justify-center cursor-pointer touch-manipulation appearance-none border-none text-sm font-inter transition-colors h-8 rounded-lg px-4 font-light';
-  static CSS_CLSSS_BUTTON_PRIMARY = 'text-base-foreground bg-primary-background hover:bg-primary-background-hover';
-  static CSS_CLSSS_BUTTON_SECONDARY = 'text-secondary-foreground bg-secondary-background hover:bg-secondary-background-hover';
-  static CSS_CLSSS_BUTTON_DESTRUCTIVE = 'text-secondary-foreground bg-destructive-background hover:bg-destructive-background-hover';
+    'inline-flex cursor-pointer touch-manipulation appearance-none items-center justify-center rounded-md border-none font-inter text-sm whitespace-nowrap transition-colors px-4 font-light h-8';
+  static CSS_CLASS_BUTTON_PRIMARY = ' text-foreground bg-primary hover:bg-primary/90';
+  static CSS_CLASS_BUTTON_SECONDARY = ' text-foreground bg-secondary hover:bg-accent';
+  static CSS_CLASS_BUTTON_DESTRUCTIVE = 'text-foreground bg-destructive hover:bg-destructive/90';
+  static CSS_CLASS_INPUT = 'flex h-10 min-w-0 appearance-none rounded-lg border-none bg-secondary px-4 py-2 text-sm text-foreground placeholder:text-muted-foreground focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 aria-invalid:ring-1 aria-invalid:ring-destructive';
+  static CSS_CLASS_SELECT = 'flex h-10 min-w-0 appearance-none rounded-lg border-none bg-secondary px-4 py-2 text-sm text-foreground placeholder:text-muted-foreground focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 aria-invalid:ring-1 aria-invalid:ring-destructive';
+
     // アイコン
   static ICON_SEARCH = '🔍';
   // Settings

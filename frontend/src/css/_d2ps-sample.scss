@@ -6,7 +6,7 @@
     grid-template-rows: auto max-content 1fr;
     gap: 8px;
     padding: 8px;
-    border: solid 1px var(--p-tieredmenu-separator-border-color);
+    border: solid 1px var(--border-default);
     border-radius: var(--block-radius, 8px);
     transition: .2s;
     overflow: hidden;
@@ -59,7 +59,7 @@
 .d2ps-sample__placeholder {
     width: 100%;
     height: 100%;
-    border: dashed 1px var(--p-tieredmenu-separator-border-color);
+    border: dashed 1px var(--border-default);
     border-radius: 4px;
     opacity: 0.4;
     display: flex;

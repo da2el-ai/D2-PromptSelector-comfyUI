@@ -32,11 +32,11 @@
         </p>
         <div class="d2ps-dialog__buttons">
             <button
-                class="{Constants.CSS_CLASS_BUTTON_BASE} {Constants.CSS_CLSSS_BUTTON_PRIMARY}"
+                class="{Constants.CSS_CLASS_BUTTON_BASE} {Constants.CSS_CLASS_BUTTON_PRIMARY}"
                 on:click={handleConfirm}>{$t('migration.confirm')}</button
             >
             <button
-                class="{Constants.CSS_CLASS_BUTTON_BASE} {Constants.CSS_CLSSS_BUTTON_SECONDARY}"
+                class="{Constants.CSS_CLASS_BUTTON_BASE} {Constants.CSS_CLASS_BUTTON_SECONDARY}"
                 on:click={handleCancel}>{$t('common.cancel')}</button
             >
         </div>

@@ -138,7 +138,7 @@
 </script>
 
 <button
-    class="{Constants.CSS_CLASS_BUTTON_BASE} {Constants.CSS_CLSSS_BUTTON_PRIMARY} d2ps-show-button"
+    class="{Constants.CSS_CLASS_BUTTON_BASE} {Constants.CSS_CLASS_BUTTON_PRIMARY} d2ps-show-button"
     data-location={location}
     {style}
     on:click={onToggle}

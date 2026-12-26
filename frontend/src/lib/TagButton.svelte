@@ -38,7 +38,7 @@
         >
     {/if}
     <button
-        class="{Constants.CSS_CLASS_BUTTON_BASE} {Constants.CSS_CLSSS_BUTTON_PRIMARY} d2ps-btn d2ps-btn--tag"
+        class="{Constants.CSS_CLASS_BUTTON_BASE} {Constants.CSS_CLASS_BUTTON_PRIMARY} d2ps-btn d2ps-btn--tag"
         data-has-image={image ? 'true' : 'false'}
         on:click={handleClick}
         on:contextmenu={handleRightClick}
